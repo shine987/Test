@@ -7,14 +7,14 @@
      q: "問題文",
      options: ["A","B","C","D"],
      answer: 0,                      // 正解 index
-     image: "images/xxx.png",        // ★ 任意: 問題文の下に画像
+     image: "images/xxx.jpg",        // ★ 任意: 問題文の下に画像
      imageAlt: "説明",               // ★ 任意: 画像の代替テキスト
      imageWidth: "70%",              // ★ 任意: 画像の最大幅
-     optionImages: ["a.png", ...]    // ★ 任意: 各選択肢に画像
+     optionImages: ["images/a.jpg", ...] // ★ 任意: 各選択肢に画像
    }
 
-   ※ image が無い問題はそのまま表示されます
-   ※ 画像パスは exam.html からの相対パス（例: images/xxx.png）
+   ※ 画像はすべて images/ フォルダ内の .jpg ファイル
+   ※ 画像パスは exam.html からの相対パス
    ============================================================ */
 
 const questionBank = {
@@ -28,10 +28,10 @@ const questionBank = {
       options: ["生産量を増やすこと", "製品の品質を安定させ不良を減らすこと", "作業員の給料を上げること", "工場を大きくすること"],
       answer: 1
     },
-    // ★ 画像付き問題の例 — パレート図
+    // ★ 画像付き — パレート図
     {
       q: "この図はどのQC手法を示していますか？",
-      image: "manuimages/part1_pareto.jpg",
+      image: "images/part1_pareto.jpg",
       imageAlt: "Pareto chart",
       options: ["パレート図", "散布図", "管理図", "ヒストグラム"],
       answer: 0
@@ -41,10 +41,10 @@ const questionBank = {
       options: ["パレート図", "特性要因図", "ヒストグラム", "SWOT分析"],
       answer: 3
     },
-    // ★ 画像付き問題の例 — 特性要因図
+    // ★ 画像付き — 特性要因図
     {
       q: "この図の名称は何ですか？",
-      image: "images/part1_fishbone.png",
+      image: "images/part1_fishbone.jpg",
       imageAlt: "Fishbone diagram",
       options: ["特性要因図", "散布図", "管理図", "チェックシート"],
       answer: 0
@@ -69,10 +69,10 @@ const questionBank = {
       options: ["最後に検査で選別すること", "工程の中で品質を確保すること", "不良品を修理すること", "顧客に返品すること"],
       answer: 1
     },
-    // ★ 画像付き問題の例 — 管理図
+    // ★ 画像付き — 管理図
     {
       q: "この図の主な目的は何ですか？",
-      image: "images/part1_controlchart.png",
+      image: "images/part1_controlchart.jpg",
       imageAlt: "Control chart",
       options: ["工程の異常を早期に発見すること", "製品の価格を決めること", "作業員を評価すること", "在庫を数えること"],
       answer: 0
@@ -118,15 +118,15 @@ const questionBank = {
       options: ["機械の安全カバーと非常停止ボタン", "同僚の予定", "天気", "製品の価格"],
       answer: 0
     },
-    // ★ 選択肢に画像がある問題の例 — PPE
+    // ★ 選択肢に画像 — PPE（4枚とも .jpg）
     {
       q: "正しい保護具（PPE）の組み合わせはどれですか？",
       options: ["A", "B", "C", "D"],
       optionImages: [
-        "images/part2_ppe_a.png",
-        "images/part2_ppe_b.png",
-        "images/part2_ppe_c.png",
-        "images/part2_ppe_d.png"
+        "images/part2_ppe_a.jpg",
+        "images/part2_ppe_b.jpg",
+        "images/part2_ppe_c.jpg",
+        "images/part2_ppe_d.jpg"
       ],
       answer: 1
     },
@@ -160,10 +160,10 @@ const questionBank = {
       options: ["電気代を上げるため", "見間違いや誤操作を防ぐため", "工場を明るく見せるため", "機械を温めるため"],
       answer: 1
     },
-    // ★ 画像付き問題の例 — 安全標識
+    // ★ 画像付き — 安全標識
     {
       q: "この安全標識の意味は何ですか？",
-      image: "images/part2_sign_stop.png",
+      image: "images/part2_sign_stop.jpg",
       imageAlt: "Safety sign",
       imageWidth: "60%",
       options: ["電源を入れる", "機械を止める", "作業を続ける", "異常なし"],
@@ -215,10 +215,10 @@ const questionBank = {
       options: ["必要なものを必要な時に必要な量だけ作る", "大量に作って在庫する", "注文を断る", "価格を下げる"],
       answer: 0
     },
-    // ★ 画像付き問題の例 — かんばん
+    // ★ 画像付き — かんばん
     {
       q: "この道具の役割は何ですか？",
-      image: "images/part3_kanban.png",
+      image: "images/part3_kanban.jpg",
       imageAlt: "Kanban",
       options: ["作業員の名札", "生産の指示と情報伝達の道具", "製品の保証書", "機械の説明書"],
       answer: 1
@@ -294,10 +294,10 @@ const questionBank = {
       options: ["最終検査で不良品を除く", "危害を予防するために重要管理点を管理する", "顧客の苦情を記録する", "製品を値下げする"],
       answer: 1
     },
-    // ★ 画像付き問題の例 — HACCPフロー図
+    // ★ 画像付き — HACCPフロー図
     {
       q: "この図の工程で最初に行うべき管理は？",
-      image: "images/part4_haccp_flow.png",
+      image: "images/part4_haccp_flow.jpg",
       imageAlt: "HACCP flow",
       options: ["温度管理", "異物検査", "包装", "出荷"],
       answer: 0
@@ -332,15 +332,15 @@ const questionBank = {
       options: ["生肉と野菜を同じまな板で切る", "調理器具を使い分け、洗浄・消毒する", "手を洗わずに作業する", "食品を床に置く"],
       answer: 1
     },
-    // ★ 選択肢に画像がある問題の例 — 温度計
+    // ★ 選択肢に画像 — 温度計（4枚とも .jpg）
     {
       q: "食品の中心温度を測るのに適した器具はどれですか？",
       options: ["A", "B", "C", "D"],
       optionImages: [
-        "images/part4_tool_a.png",
-        "images/part4_tool_b.png",
-        "images/part4_tool_c.png",
-        "images/part4_tool_d.png"
+        "images/part4_tool_a.jpg",
+        "images/part4_tool_b.jpg",
+        "images/part4_tool_c.jpg",
+        "images/part4_tool_d.jpg"
       ],
       answer: 2
     },
