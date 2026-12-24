@@ -104,6 +104,7 @@
   .btn.gray { background: #718096; box-shadow: 0 2px 8px rgba(113,128,150,0.3); }
   .btn.gray:hover { background: #4a5568; }
   .btn.small { padding: 10px 20px; font-size: 14px; }
+  .btn.full { width: 100%; }
 
   /* ===== Progress ===== */
   .progress-wrap {
@@ -212,126 +213,168 @@
   .result-wrap { display: none; }
   .result-wrap.show { display: block; }
 
-  .result-card {
-    background: #fff;
-    border-radius: 18px;
-    padding: 26px 22px;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-    border: 1px solid #e8edf3;
+  /* --- Hero (score + pass/fail) --- */
+  .hero {
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.14);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+  }
+  .hero.fail { background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%); }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 50%;
+    top: -80px; right: -60px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 140px; height: 140px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    bottom: -60px; left: -40px;
+  }
+  .hero-badge {
+    position: relative;
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .hero-score {
+    position: relative;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-score .denom {
+    font-size: 22px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .hero-label {
+    position: relative;
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+  .hero-desc {
+    position: relative;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    opacity: 0.95;
   }
 
-  .result-title {
-    font-size: 20px;
+  /* --- Part breakdown --- */
+  .section-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+    border: 1px solid #e8edf3;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-size: 15px;
     font-weight: 800;
-    color: #1a202c;
-    margin-bottom: 10px;
+    color: #2d3748;
+    margin-bottom: 16px;
     display: flex;
     align-items: center;
     gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
-  .result-title .ico { color: #2b6cb0; font-size: 22px; }
-
-  .result-desc {
-    font-size: 14px;
-    color: #4a5568;
-    line-height: 1.9;
-    margin-bottom: 20px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #edf2f7;
+  .section-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #2b6cb0;
   }
 
-  .part-row { margin-bottom: 22px; }
+  .part-row { margin-bottom: 20px; }
+  .part-row:last-child { margin-bottom: 0; }
   .part-row-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
   .part-row-name {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: #1a202c;
     line-height: 1.6;
     flex: 1;
   }
   .part-row-score {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     color: #e53e3e;
     white-space: nowrap;
     flex-shrink: 0;
+    background: #fff5f5;
+    padding: 2px 10px;
+    border-radius: 8px;
   }
-  .part-row-score.perfect { color: #38a169; }
+  .part-row-score.perfect { color: #2f855a; background: #f0fff4; }
 
   .part-bar {
-    height: 9px;
-    background: #fed7d7;
+    height: 8px;
+    background: #edf2f7;
     border-radius: 6px;
     overflow: hidden;
-    margin-bottom: 10px;
   }
   .part-bar-fill {
     height: 100%;
-    background: #e53e3e;
+    background: linear-gradient(90deg, #fc8181, #e53e3e);
     border-radius: 6px;
-    transition: width 0.5s ease;
+    transition: width 0.6s ease;
   }
-  .part-bar-fill.perfect { background: #38a169; }
+  .part-bar-fill.perfect { background: linear-gradient(90deg, #68d391, #38a169); }
 
-  .part-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    color: #2b6cb0;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    background: none;
-    border: none;
-    font-family: inherit;
-    padding: 0;
-  }
-  .part-link:hover { text-decoration: underline; }
-  .part-link .book { font-size: 15px; }
-
-  .total-box {
-    margin-top: 22px;
-    background: #f7fafc;
-    border-radius: 12px;
-    padding: 18px;
+  /* --- Action buttons --- */
+  .action-row {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 10px;
+    margin-bottom: 18px;
   }
-  .total-box .t-label { font-size: 15px; color: #4a5568; font-weight: 600; }
-  .total-box .t-score { font-size: 26px; font-weight: 800; color: #2b6cb0; }
-  .total-box .t-sub { font-size: 13px; color: #718096; }
+  .action-row .btn { flex: 1; min-width: 200px; }
 
-  .pass-badge {
-    display: inline-block;
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 700;
+  /* --- Review toggle panel --- */
+  .review-panel {
+    display: none;
+    animation: slideIn 0.3s ease;
   }
-  .pass-badge.pass { background: #c6f6d5; color: #22543d; }
-  .pass-badge.fail { background: #fed7d7; color: #742a2a; }
+  .review-panel.show { display: block; }
 
-  /* ===== Review ===== */
   .review-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 24px 0 14px;
+    margin: 0 0 14px;
     flex-wrap: wrap;
     gap: 10px;
   }
   .review-header h2 { color: #2b6cb0; font-size: 19px; }
-  .filter-btns { display: flex; gap: 8px; }
+  .filter-btns { display: flex; gap: 8px; flex-wrap: wrap; }
   .filter-btn {
     padding: 8px 16px;
     border-radius: 10px;
@@ -344,6 +387,7 @@
     color: #4a5568;
     transition: all 0.15s;
   }
+  .filter-btn:hover { border-color: #90cdf4; }
   .filter-btn.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
 
   .review-item {
@@ -353,6 +397,7 @@
     margin-bottom: 12px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     border-left: 5px solid #cbd5e0;
+    animation: slideIn 0.25s ease;
   }
   .review-item.correct { border-left-color: #38a169; }
   .review-item.wrong { border-left-color: #e53e3e; }
@@ -390,8 +435,10 @@
 
   @media (max-width: 560px) {
     .q-text { font-size: 18px; }
-    .card, .question-card, .result-card { padding: 20px; }
-    .total-box { flex-direction: column; align-items: flex-start; }
+    .card, .question-card, .section-card { padding: 20px; }
+    .hero { padding: 26px 18px; }
+    .hero-score { font-size: 44px; }
+    .action-row .btn { min-width: 100%; }
   }
 </style>
 </head>
@@ -449,37 +496,45 @@
 
   <!-- Result Area -->
   <div class="result-wrap" id="resultArea">
-    <div class="result-card">
-      <div class="result-title">
-        <span class="ico">📈</span> <span id="resultTitleText"></span>
+
+    <!-- HERO: Total score + pass/fail (top priority) -->
+    <div class="hero" id="hero">
+      <div class="hero-badge" id="heroBadge"></div>
+      <div class="hero-score">
+        <span id="heroScore">0</span><span class="denom"> / 150</span>
       </div>
-      <div class="result-desc" id="resultDesc"></div>
+      <div class="hero-label" id="heroLabel"></div>
+      <div class="hero-desc" id="heroDesc"></div>
+    </div>
+
+    <!-- Part breakdown -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span id="breakdownTitle"></span>
+      </div>
       <div id="partRows"></div>
-      <div class="total-box">
-        <div>
-          <div class="t-label" id="totalLabel"></div>
-          <div class="t-score" id="totalScore">0 / 150</div>
-          <div class="t-sub" id="totalSub"></div>
-        </div>
-        <div>
-          <span class="pass-badge" id="passBadge"></span>
-        </div>
-      </div>
     </div>
 
-    <div style="text-align:center; margin:20px 0;">
-      <button class="btn" onclick="location.reload()" id="retryBtn"></button>
+    <!-- Action buttons -->
+    <div class="action-row">
+      <button class="btn orange" id="reviewToggleBtn" onclick="toggleReview()"></button>
+      <button class="btn gray" id="retryBtn" onclick="location.reload()"></button>
     </div>
 
-    <div class="review-header">
-      <h2 id="reviewTitle"></h2>
-      <div class="filter-btns">
-        <button class="filter-btn active" data-filter="all" id="filterAll"></button>
-        <button class="filter-btn" data-filter="wrong" id="filterWrong"></button>
-        <button class="filter-btn" data-filter="correct" id="filterCorrect"></button>
+    <!-- Review panel (hidden by default) -->
+    <div class="review-panel" id="reviewPanel">
+      <div class="review-header">
+        <h2 id="reviewTitle"></h2>
+        <div class="filter-btns">
+          <button class="filter-btn active" data-filter="all" id="filterAll"></button>
+          <button class="filter-btn" data-filter="wrong" id="filterWrong"></button>
+          <button class="filter-btn" data-filter="correct" id="filterCorrect"></button>
+        </div>
       </div>
+      <div id="reviewArea"></div>
     </div>
-    <div id="reviewArea"></div>
+
   </div>
 
 </div>
@@ -518,16 +573,18 @@ const I18N = {
     next: 'Next →',
     submit: '✅ Submit Answers',
     resultTitle: 'Your Exam Result',
-    resultDescPass: 'Congratulations! You passed the exam (pass mark: 98). Keep building your knowledge.',
-    resultDescFail: 'Pass mark is 98. Review the topics you missed and try again.',
+    resultDescPass: 'Congratulations! You passed the exam. Keep building your knowledge.',
+    resultDescFail: 'Review the topics you missed and try again.',
     totalLabel: 'Total Score',
-    scoreLine: 'Part 1–3: {p123}/100 · Part 4: {p4}/50 · Correct: {correct}/{total} · Pass: {pass}',
     pass: '🎉 PASSED',
     fail: '❌ FAILED',
     partLabel: 'Part {n}',
     questionsCorrect: '{correct}/{total} questions',
     viewPartReview: 'View answers for this part',
     retryBtn: '🔄 Try Again',
+    showReview: '🔍 Show Review Answers',
+    hideReview: '🙈 Hide Review Answers',
+    breakdownTitle: 'Score by Part',
     reviewTitle: '🔍 Answer Review',
     filterAll: 'All',
     filterWrong: 'Wrong',
@@ -536,7 +593,9 @@ const I18N = {
     correctAnswer: 'Correct answer:',
     unanswered: 'Not answered',
     emptyReview: 'No questions match this filter.',
-    timeInfo: '⏱ Time: {m} min {s} sec'
+    timeInfo: '⏱ Time: {m} min {s} sec',
+    passLineLabel: 'Pass mark: {pass} / 150',
+    scoreHeroLabel: 'Your total score'
   },
   ja: {
     appTitle: '📝 製造技能試験',
@@ -559,16 +618,18 @@ const I18N = {
     next: '次へ →',
     submit: '✅ 解答を提出する',
     resultTitle: 'あなたの試験結果',
-    resultDescPass: 'おめでとうございます！合格ライン（98点）を超えました。引き続き知識を深めてください。',
-    resultDescFail: '合格ラインは 98 点です。間違えた分野を復習して、再挑戦しましょう。',
+    resultDescPass: 'おめでとうございます！合格ラインを超えました。引き続き知識を深めてください。',
+    resultDescFail: '間違えた分野を復習して、再挑戦しましょう。',
     totalLabel: '合計得点',
-    scoreLine: '第1〜3部: {p123}/100 · 第4部: {p4}/50 · 正解: {correct}/{total} · 合格ライン: {pass}',
     pass: '🎉 合格',
     fail: '❌ 不合格',
     partLabel: '第{n}部',
     questionsCorrect: '{correct}/{total} 問',
     viewPartReview: 'この分野の解答を見る',
     retryBtn: '🔄 もう一度挑戦する',
+    showReview: '🔍 解答の復習を表示',
+    hideReview: '🙈 解答の復習を隠す',
+    breakdownTitle: '分野別スコア',
     reviewTitle: '🔍 解答の復習',
     filterAll: 'すべて',
     filterWrong: '間違い',
@@ -577,7 +638,9 @@ const I18N = {
     correctAnswer: '正解:',
     unanswered: '未解答',
     emptyReview: 'この条件に該当する問題はありません。',
-    timeInfo: '⏱ 時間: {m}分 {s}秒'
+    timeInfo: '⏱ 時間: {m}分 {s}秒',
+    passLineLabel: '合格ライン: {pass} / 150',
+    scoreHeroLabel: '合計得点'
   },
   my: {
     appTitle: '📝 ကုန်ထုတ်ကျွမ်းကျင်စာမေးပွဲ',
@@ -600,16 +663,18 @@ const I18N = {
     next: 'ရှေ့သို့ →',
     submit: '✅ အဖြေတင်သွင်းမည်',
     resultTitle: 'သင့်စာမေးပွဲရလဒ်',
-    resultDescPass: 'ဂုဏ်ယူပါတယ်! အောင်မှတ် (၉၈ မှတ်) ကျော်လွန်ပါပြီ။ ဆက်လက်လေ့လာပါ။',
-    resultDescFail: 'အောင်မှတ်မှာ ၉၈ မှတ်ဖြစ်ပါသည်။ အမှားများကို ပြန်လည်လေ့လာပြီး ထပ်ကြိုးစားပါ။',
+    resultDescPass: 'ဂုဏ်ယူပါတယ်! သင်အောင်မြင်ခဲ့ပါပြီ။ ဆက်လက်လေ့လာပါ။',
+    resultDescFail: 'အမှားများကို ပြန်လည်လေ့လာပြီး ထပ်ကြိုးစားပါ။',
     totalLabel: 'စုစုပေါင်းရမှတ်',
-    scoreLine: 'အပိုင်း ၁-၃: {p123}/100 · အပိုင်း ၄: {p4}/50 · မှန်ကန်: {correct}/{total} · အောင်မှတ်: {pass}',
     pass: '🎉 အောင်မြင်',
     fail: '❌ မအောင်',
     partLabel: 'အပိုင်း {n}',
     questionsCorrect: '{correct}/{total} ပုဒ်',
     viewPartReview: 'ဤအပိုင်း၏ အဖြေများကြည့်ရန်',
     retryBtn: '🔄 ပြန်စမည်',
+    showReview: '🔍 အဖြေပြန်လည်သုံးသပ်ချက် ကြည့်ရန်',
+    hideReview: '🙈 အဖြေပြန်လည်သုံးသပ်ချက် ဖျောက်ရန်',
+    breakdownTitle: 'အပိုင်းလိုက် ရမှတ်များ',
     reviewTitle: '🔍 အဖြေပြန်လည်သုံးသပ်ချက်',
     filterAll: 'အားလုံး',
     filterWrong: 'အမှား',
@@ -618,7 +683,9 @@ const I18N = {
     correctAnswer: 'မှန်ကန်အဖြေ:',
     unanswered: 'မဖြေထားပါ',
     emptyReview: 'ဤအမျိုးအစားတွင် မေးခွန်းမရှိပါ။',
-    timeInfo: '⏱ ကြာချိန်: {m} မိနစ် {s} စက္ကန့်'
+    timeInfo: '⏱ ကြာချိန်: {m} မိနစ် {s} စက္ကန့်',
+    passLineLabel: 'အောင်မှတ်: {pass} / 150',
+    scoreHeroLabel: 'စုစုပေါင်းရမှတ်'
   },
   vi: {
     appTitle: '📝 Kỳ thi Kỹ năng Sản xuất',
@@ -641,16 +708,18 @@ const I18N = {
     next: 'Tiếp →',
     submit: '✅ Nộp bài',
     resultTitle: 'Kết quả thi của bạn',
-    resultDescPass: 'Chúc mừng! Bạn đã đạt (điểm đạt: 98). Hãy tiếp tục học hỏi.',
-    resultDescFail: 'Điểm đạt là 98. Hãy xem lại các phần sai và thử lại.',
+    resultDescPass: 'Chúc mừng! Bạn đã đạt. Hãy tiếp tục học hỏi.',
+    resultDescFail: 'Hãy xem lại các phần sai và thử lại.',
     totalLabel: 'Tổng điểm',
-    scoreLine: 'Phần 1–3: {p123}/100 · Phần 4: {p4}/50 · Đúng: {correct}/{total} · Đạt: {pass}',
     pass: '🎉 ĐẠT',
     fail: '❌ KHÔNG ĐẠT',
     partLabel: 'Phần {n}',
     questionsCorrect: '{correct}/{total} câu',
     viewPartReview: 'Xem đáp án phần này',
     retryBtn: '🔄 Làm lại',
+    showReview: '🔍 Xem lại đáp án',
+    hideReview: '🙈 Ẩn đáp án',
+    breakdownTitle: 'Điểm theo phần',
     reviewTitle: '🔍 Xem lại đáp án',
     filterAll: 'Tất cả',
     filterWrong: 'Sai',
@@ -659,7 +728,9 @@ const I18N = {
     correctAnswer: 'Đáp án đúng:',
     unanswered: 'Chưa trả lời',
     emptyReview: 'Không có câu hỏi phù hợp.',
-    timeInfo: '⏱ Thời gian: {m} phút {s} giây'
+    timeInfo: '⏱ Thời gian: {m} phút {s} giây',
+    passLineLabel: 'Điểm đạt: {pass} / 150',
+    scoreHeroLabel: 'Tổng điểm của bạn'
   },
   id: {
     appTitle: '📝 Ujian Keterampilan Manufaktur',
@@ -682,16 +753,18 @@ const I18N = {
     next: 'Lanjut →',
     submit: '✅ Kirim Jawaban',
     resultTitle: 'Hasil Ujian Anda',
-    resultDescPass: 'Selamat! Anda lulus (nilai lulus: 98). Terus tingkatkan pengetahuan Anda.',
-    resultDescFail: 'Nilai lulus adalah 98. Pelajari kembali bagian yang salah dan coba lagi.',
+    resultDescPass: 'Selamat! Anda lulus. Terus tingkatkan pengetahuan Anda.',
+    resultDescFail: 'Pelajari kembali bagian yang salah dan coba lagi.',
     totalLabel: 'Total Nilai',
-    scoreLine: 'Bagian 1–3: {p123}/100 · Bagian 4: {p4}/50 · Benar: {correct}/{total} · Lulus: {pass}',
     pass: '🎉 LULUS',
     fail: '❌ TIDAK LULUS',
     partLabel: 'Bagian {n}',
     questionsCorrect: '{correct}/{total} soal',
     viewPartReview: 'Lihat jawaban bagian ini',
     retryBtn: '🔄 Coba Lagi',
+    showReview: '🔍 Tampilkan Tinjauan Jawaban',
+    hideReview: '🙈 Sembunyikan Tinjauan Jawaban',
+    breakdownTitle: 'Skor per Bagian',
     reviewTitle: '🔍 Tinjauan Jawaban',
     filterAll: 'Semua',
     filterWrong: 'Salah',
@@ -700,7 +773,9 @@ const I18N = {
     correctAnswer: 'Jawaban benar:',
     unanswered: 'Tidak dijawab',
     emptyReview: 'Tidak ada soal yang sesuai filter ini.',
-    timeInfo: '⏱ Waktu: {m} menit {s} detik'
+    timeInfo: '⏱ Waktu: {m} menit {s} detik',
+    passLineLabel: 'Nilai lulus: {pass} / 150',
+    scoreHeroLabel: 'Total nilai Anda'
   },
   tl: {
     appTitle: '📝 Pagsusulit sa Kasanayan sa Paggawa',
@@ -723,16 +798,18 @@ const I18N = {
     next: 'Susunod →',
     submit: '✅ Isumite ang Sagot',
     resultTitle: 'Resulta ng Iyong Pagsusulit',
-    resultDescPass: 'Binabati kita! Pumasa ka (pass mark: 98). Patuloy na palawakin ang iyong kaalaman.',
-    resultDescFail: 'Ang pass mark ay 98. Balikan ang mga mali at subukan muli.',
+    resultDescPass: 'Binabati kita! Pumasa ka. Patuloy na palawakin ang iyong kaalaman.',
+    resultDescFail: 'Balikan ang mga mali at subukan muli.',
     totalLabel: 'Kabuuang Puntos',
-    scoreLine: 'Bahagi 1–3: {p123}/100 · Bahagi 4: {p4}/50 · Tama: {correct}/{total} · Pass: {pass}',
     pass: '🎉 PASADO',
     fail: '❌ BAGSAK',
     partLabel: 'Bahagi {n}',
     questionsCorrect: '{correct}/{total} tanong',
     viewPartReview: 'Tingnan ang sagot sa bahaging ito',
     retryBtn: '🔄 Subukan Muli',
+    showReview: '🔍 Ipakita ang Review ng Sagot',
+    hideReview: '🙈 Itago ang Review ng Sagot',
+    breakdownTitle: 'Puntos bawat Bahagi',
     reviewTitle: '🔍 Review ng Sagot',
     filterAll: 'Lahat',
     filterWrong: 'Mali',
@@ -741,7 +818,9 @@ const I18N = {
     correctAnswer: 'Tamang sagot:',
     unanswered: 'Hindi sinagot',
     emptyReview: 'Walang tanong na tumutugma sa filter na ito.',
-    timeInfo: '⏱ Oras: {m} min {s} seg'
+    timeInfo: '⏱ Oras: {m} min {s} seg',
+    passLineLabel: 'Pass mark: {pass} / 150',
+    scoreHeroLabel: 'Iyong kabuuang puntos'
   },
   th: {
     appTitle: '📝 การสอบทักษะการผลิต',
@@ -764,16 +843,18 @@ const I18N = {
     next: 'ถัดไป →',
     submit: '✅ ส่งคำตอบ',
     resultTitle: 'ผลการสอบของคุณ',
-    resultDescPass: 'ยินดีด้วย! คุณสอบผ่าน (เกณฑ์ผ่าน: 98) โปรดพัฒนาความรู้ต่อไป',
-    resultDescFail: 'เกณฑ์ผ่านคือ 98 คะแนน โปรดทบทวนข้อที่ผิดและลองอีกครั้ง',
+    resultDescPass: 'ยินดีด้วย! คุณสอบผ่าน โปรดพัฒนาความรู้ต่อไป',
+    resultDescFail: 'โปรดทบทวนข้อที่ผิดและลองอีกครั้ง',
     totalLabel: 'คะแนนรวม',
-    scoreLine: 'ส่วนที่ 1–3: {p123}/100 · ส่วนที่ 4: {p4}/50 · ถูก: {correct}/{total} · ผ่าน: {pass}',
     pass: '🎉 ผ่าน',
     fail: '❌ ไม่ผ่าน',
     partLabel: 'ส่วนที่ {n}',
     questionsCorrect: '{correct}/{total} ข้อ',
     viewPartReview: 'ดูคำตอบในส่วนนี้',
     retryBtn: '🔄 ลองอีกครั้ง',
+    showReview: '🔍 แสดงการทบทวนคำตอบ',
+    hideReview: '🙈 ซ่อนการทบทวนคำตอบ',
+    breakdownTitle: 'คะแนนตามส่วน',
     reviewTitle: '🔍 ทบทวนคำตอบ',
     filterAll: 'ทั้งหมด',
     filterWrong: 'ผิด',
@@ -782,7 +863,9 @@ const I18N = {
     correctAnswer: 'คำตอบที่ถูก:',
     unanswered: 'ไม่ได้ตอบ',
     emptyReview: 'ไม่มีคำถามที่ตรงกับตัวกรองนี้',
-    timeInfo: '⏱ เวลา: {m} นาที {s} วินาที'
+    timeInfo: '⏱ เวลา: {m} นาที {s} วินาที',
+    passLineLabel: 'เกณฑ์ผ่าน: {pass} / 150',
+    scoreHeroLabel: 'คะแนนรวมของคุณ'
   },
   ne: {
     appTitle: '📝 उत्पादन सीप परीक्षा',
@@ -805,16 +888,18 @@ const I18N = {
     next: 'अगाडि →',
     submit: '✅ उत्तर पेश गर्नुहोस्',
     resultTitle: 'तपाईंको परीक्षा नतिजा',
-    resultDescPass: 'बधाई छ! तपाईं उत्तीर्ण हुनुभयो (उत्तीर्ण अंक: ९८)। ज्ञान बढाउँदै जानुहोस्।',
-    resultDescFail: 'उत्तीर्ण अंक ९८ हो। गलत भागहरू दोहोर्याएर फेरि प्रयास गर्नुहोस्।',
+    resultDescPass: 'बधाई छ! तपाईं उत्तीर्ण हुनुभयो। ज्ञान बढाउँदै जानुहोस्।',
+    resultDescFail: 'गलत भागहरू दोहोर्याएर फेरि प्रयास गर्नुहोस्।',
     totalLabel: 'कुल अंक',
-    scoreLine: 'भाग १–३: {p123}/100 · भाग ४: {p4}/50 · सही: {correct}/{total} · उत्तीर्ण: {pass}',
     pass: '🎉 उत्तीर्ण',
     fail: '❌ अनुत्तीर्ण',
     partLabel: 'भाग {n}',
     questionsCorrect: '{correct}/{total} प्रश्न',
     viewPartReview: 'यो भागका उत्तर हेर्नुहोस्',
     retryBtn: '🔄 फेरि प्रयास',
+    showReview: '🔍 उत्तर समीक्षा देखाउनुहोस्',
+    hideReview: '🙈 उत्तर समीक्षा लुकाउनुहोस्',
+    breakdownTitle: 'भाग अनुसार अंक',
     reviewTitle: '🔍 उत्तर समीक्षा',
     filterAll: 'सबै',
     filterWrong: 'गलत',
@@ -823,7 +908,9 @@ const I18N = {
     correctAnswer: 'सही उत्तर:',
     unanswered: 'उत्तर दिइएन',
     emptyReview: 'यस फिल्टरसँग मिल्ने प्रश्न छैन।',
-    timeInfo: '⏱ समय: {m} मिनेट {s} सेकेन्ड'
+    timeInfo: '⏱ समय: {m} मिनेट {s} सेकेन्ड',
+    passLineLabel: 'उत्तीर्ण अंक: {pass} / 150',
+    scoreHeroLabel: 'तपाईंको कुल अंक'
   },
   bn: {
     appTitle: '📝 উৎপাদন দক্ষতা পরীক্ষা',
@@ -846,16 +933,18 @@ const I18N = {
     next: 'পরবর্তী →',
     submit: '✅ উত্তর জমা দিন',
     resultTitle: 'আপনার পরীক্ষার ফলাফল',
-    resultDescPass: 'অভিনন্দন! আপনি পাস করেছেন (পাস মার্ক: ৯৮)। জ্ঞান বাড়াতে থাকুন।',
-    resultDescFail: 'পাস মার্ক ৯৮। ভুল অংশগুলো পুনরালোচনা করে আবার চেষ্টা করুন।',
+    resultDescPass: 'অভিনন্দন! আপনি পাস করেছেন। জ্ঞান বাড়াতে থাকুন।',
+    resultDescFail: 'ভুল অংশগুলো পুনরালোচনা করে আবার চেষ্টা করুন।',
     totalLabel: 'মোট নম্বর',
-    scoreLine: 'অংশ ১–৩: {p123}/100 · অংশ ৪: {p4}/50 · সঠিক: {correct}/{total} · পাস: {pass}',
     pass: '🎉 পাস',
     fail: '❌ ফেল',
     partLabel: 'অংশ {n}',
     questionsCorrect: '{correct}/{total} প্রশ্ন',
     viewPartReview: 'এই অংশের উত্তর দেখুন',
     retryBtn: '🔄 আবার চেষ্টা করুন',
+    showReview: '🔍 উত্তর পর্যালোচনা দেখুন',
+    hideReview: '🙈 উত্তর পর্যালোচনা লুকান',
+    breakdownTitle: 'অংশ অনুযায়ী নম্বর',
     reviewTitle: '🔍 উত্তর পর্যালোচনা',
     filterAll: 'সব',
     filterWrong: 'ভুল',
@@ -864,7 +953,9 @@ const I18N = {
     correctAnswer: 'সঠিক উত্তর:',
     unanswered: 'উত্তর দেননি',
     emptyReview: 'এই ফিল্টারে কোনো প্রশ্ন নেই।',
-    timeInfo: '⏱ সময়: {m} মিনিট {s} সেকেন্ড'
+    timeInfo: '⏱ সময়: {m} মিনিট {s} সেকেন্ড',
+    passLineLabel: 'পাস মার্ক: {pass} / 150',
+    scoreHeroLabel: 'আপনার মোট নম্বর'
   },
   si: {
     appTitle: '📝 නිෂ්පාදන කුසලතා විභාගය',
@@ -887,16 +978,18 @@ const I18N = {
     next: 'ඊළඟට →',
     submit: '✅ පිළිතුරු ඉදිරිපත් කරන්න',
     resultTitle: 'ඔබේ විභාග ප්‍රතිඵලය',
-    resultDescPass: 'සුබ පැතුම්! ඔබ සමත් විය (සමත් ලකුණු: 98). දැනුම දිගටම වර්ධනය කරන්න.',
-    resultDescFail: 'සමත් ලකුණු 98 කි. වැරදුණු කොටස් නැවත අධ්‍යයනය කර නැවත උත්සාහ කරන්න.',
+    resultDescPass: 'සුබ පැතුම්! ඔබ සමත් විය. දැනුම දිගටම වර්ධනය කරන්න.',
+    resultDescFail: 'වැරදුණු කොටස් නැවත අධ්‍යයනය කර නැවත උත්සාහ කරන්න.',
     totalLabel: 'මුළු ලකුණු',
-    scoreLine: 'කොටස් 1–3: {p123}/100 · කොටස 4: {p4}/50 · නිවැරදි: {correct}/{total} · සමත්: {pass}',
     pass: '🎉 සමත්',
     fail: '❌ අසමත්',
     partLabel: 'කොටස {n}',
     questionsCorrect: '{correct}/{total} ප්‍රශ්න',
     viewPartReview: 'මෙම කොටසේ පිළිතුරු බලන්න',
     retryBtn: '🔄 නැවත උත්සාහ කරන්න',
+    showReview: '🔍 පිළිතුරු සමාලෝචනය පෙන්වන්න',
+    hideReview: '🙈 පිළිතුරු සමාලෝචනය සඟවන්න',
+    breakdownTitle: 'කොටස අනුව ලකුණු',
     reviewTitle: '🔍 පිළිතුරු සමාලෝචනය',
     filterAll: 'සියල්ල',
     filterWrong: 'වැරදි',
@@ -905,7 +998,9 @@ const I18N = {
     correctAnswer: 'නිවැරදි පිළිතුර:',
     unanswered: 'පිළිතුරු දී නැත',
     emptyReview: 'මෙම පෙරහනට ගැලපෙන ප්‍රශ්න නැත.',
-    timeInfo: '⏱ කාලය: මිනිත්තු {m} තත්පර {s}'
+    timeInfo: '⏱ කාලය: මිනිත්තු {m} තත්පර {s}',
+    passLineLabel: 'සමත් ලකුණු: {pass} / 150',
+    scoreHeroLabel: 'ඔබේ මුළු ලකුණු'
   },
   zh: {
     appTitle: '📝 制造技能考试',
@@ -928,16 +1023,18 @@ const I18N = {
     next: '下一题 →',
     submit: '✅ 提交答案',
     resultTitle: '您的考试成绩',
-    resultDescPass: '恭喜！您已通过考试（及格线：98分）。请继续提升知识。',
-    resultDescFail: '及格线为98分。请复习错题并再次尝试。',
+    resultDescPass: '恭喜！您已通过考试。请继续提升知识。',
+    resultDescFail: '请复习错题并再次尝试。',
     totalLabel: '总分',
-    scoreLine: '第1–3部分: {p123}/100 · 第4部分: {p4}/50 · 正确: {correct}/{total} · 及格线: {pass}',
     pass: '🎉 通过',
     fail: '❌ 未通过',
     partLabel: '第 {n} 部分',
     questionsCorrect: '{correct}/{total} 题',
     viewPartReview: '查看该部分答案',
     retryBtn: '🔄 再试一次',
+    showReview: '🔍 显示答案回顾',
+    hideReview: '🙈 隐藏答案回顾',
+    breakdownTitle: '各部分得分',
     reviewTitle: '🔍 答案回顾',
     filterAll: '全部',
     filterWrong: '错误',
@@ -946,20 +1043,23 @@ const I18N = {
     correctAnswer: '正确答案：',
     unanswered: '未作答',
     emptyReview: '没有符合此筛选条件的题目。',
-    timeInfo: '⏱ 用时：{m} 分 {s} 秒'
+    timeInfo: '⏱ 用时：{m} 分 {s} 秒',
+    passLineLabel: '及格线：{pass} / 150',
+    scoreHeroLabel: '您的总分'
   }
 };
 
 /* ============================================================
    STATE
    ============================================================ */
-let currentLang = 'en';        // ★ Default = English
+let currentLang = 'en';
 let examQuestions = [];
 let currentIndex = 0;
 let answers = [];
 let timerInterval = null;
 let seconds = 0;
 let reviewFilter = 'all';
+let reviewOpen = false;
 
 /* ============================================================
    HELPERS
@@ -971,9 +1071,7 @@ function t(key, vars = {}) {
   });
   return str;
 }
-function partName(p) {
-  return t('part' + p + 'Name');
-}
+function partName(p) { return t('part' + p + 'Name'); }
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -994,16 +1092,12 @@ function changeLanguage(lang) {
   currentLang = lang;
   document.documentElement.lang = lang;
   applyStaticTranslations();
-  // If exam is in progress, re-render current question
   if (examQuestions.length && !document.getElementById('questionArea').classList.contains('hidden')) {
     renderQuestion();
-    if (seconds > 0) updateProgressBar();
   }
-  // If result is visible, re-render
   if (document.getElementById('resultArea').classList.contains('show')) {
-    // Re-render result texts (score values stay)
     renderResultTextsOnly();
-    renderReview();
+    if (reviewOpen) renderReview();
   }
 }
 
@@ -1017,18 +1111,20 @@ function applyStaticTranslations() {
     <li>${t('part3Rule')}</li>
     <li class="orange">${t('part4Rule')}</li>
   `;
-  document.getElementById('scoringText').innerHTML = `<strong>${t('scoringText').split(':')[0]}:</strong>${t('scoringText').split(':').slice(1).join(':')}`;
+  document.getElementById('scoringText').innerHTML =
+    `<strong>${t('scoringText').split(':')[0]}:</strong>${t('scoringText').split(':').slice(1).join(':')}`;
   document.getElementById('totalText').textContent = t('totalText');
   document.getElementById('randomNote').textContent = t('randomNote');
   document.getElementById('startBtn').textContent = t('startBtn');
 
-  document.getElementById('resultTitleText').textContent = t('resultTitle');
-  document.getElementById('totalLabel').textContent = t('totalLabel');
-  document.getElementById('retryBtn').textContent = t('retryBtn');
+  document.getElementById('breakdownTitle').textContent = t('breakdownTitle');
   document.getElementById('reviewTitle').textContent = t('reviewTitle');
   document.getElementById('filterAll').textContent = t('filterAll');
   document.getElementById('filterWrong').textContent = t('filterWrong');
   document.getElementById('filterCorrect').textContent = t('filterCorrect');
+  document.getElementById('retryBtn').innerHTML = t('retryBtn');
+  document.getElementById('reviewToggleBtn').innerHTML =
+    reviewOpen ? t('hideReview') : t('showReview');
 }
 
 /* ============================================================
@@ -1058,12 +1154,12 @@ function startTimer() {
   const el = document.getElementById('timer');
   timerInterval = setInterval(() => {
     seconds++;
-    updateProgressBar();
+    updateTimerDisplay();
   }, 1000);
-  updateProgressBar();
+  updateTimerDisplay();
 }
 
-function updateProgressBar() {
+function updateTimerDisplay() {
   const m = String(Math.floor(seconds / 60)).padStart(2, '0');
   const s = String(seconds % 60).padStart(2, '0');
   document.getElementById('timer').textContent = `⏱ ${m}:${s}`;
@@ -1174,19 +1270,36 @@ function submitExam() {
   document.getElementById('questionArea').classList.add('hidden');
   document.getElementById('resultArea').classList.add('show');
 
-  renderReview();
+  // Review panel hidden by default (button to reveal)
+  reviewOpen = false;
+  document.getElementById('reviewPanel').classList.remove('show');
+  document.getElementById('reviewToggleBtn').innerHTML = t('showReview');
+
   setupFilters();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* Render result texts only (used for language switch after submit) */
+/* Render result (hero + breakdown) — does NOT render review */
 function renderResultTextsOnly() {
   if (!lastStats) return;
-  const { partStats, p123Correct, p123Total, p123Score, p4Score, totalScore, passed } = lastStats;
+  const { partStats, p123Correct, p4Score, totalScore, passed } = lastStats;
 
-  document.getElementById('resultDesc').textContent =
-    passed ? t('resultDescPass') : t('resultDescFail');
+  // --- Hero (top priority: score + pass/fail) ---
+  const hero = document.getElementById('hero');
+  hero.classList.toggle('fail', !passed);
 
+  document.getElementById('heroBadge').textContent = passed ? t('pass') : t('fail');
+  document.getElementById('heroScore').textContent = totalScore.toFixed(1);
+
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  document.getElementById('heroLabel').textContent =
+    t('scoreHeroLabel') + ' · ' + t('timeInfo', { m: mins, s: secs });
+  document.getElementById('heroDesc').textContent =
+    (passed ? t('resultDescPass') : t('resultDescFail')) +
+    ' ' + t('passLineLabel', { pass: PASS_SCORE });
+
+  // --- Part breakdown ---
   const partRows = document.getElementById('partRows');
   let rowsHtml = '';
   [1, 2, 3, 4].forEach(p => {
@@ -1205,32 +1318,37 @@ function renderResultTextsOnly() {
         <div class="part-bar">
           <div class="part-bar-fill ${perfect ? 'perfect' : 'partial'}" style="width:${pct}%"></div>
         </div>
-        <button class="part-link" onclick="filterReview(${p})">
-          <span class="book">📖</span> ${t('viewPartReview')}
-        </button>
       </div>
     `;
   });
   partRows.innerHTML = rowsHtml;
 
-  document.getElementById('totalScore').textContent = `${totalScore.toFixed(1)} / 150`;
-  document.getElementById('totalSub').textContent = t('scoreLine', {
-    p123: p123Score.toFixed(1),
-    p4: p4Score.toFixed(1),
-    correct: p123Correct + partStats[4].correct,
-    total: examQuestions.length,
-    pass: PASS_SCORE
-  });
-
-  const badge = document.getElementById('passBadge');
-  badge.className = 'pass-badge ' + (passed ? 'pass' : 'fail');
-  badge.textContent = passed ? t('pass') : t('fail');
+  // --- Toggle button label ---
+  document.getElementById('reviewToggleBtn').innerHTML =
+    reviewOpen ? t('hideReview') : t('showReview');
 }
 
 /* ============================================================
-   REVIEW
+   REVIEW (toggle)
    ============================================================ */
-function renderReview(filterPart = null) {
+function toggleReview() {
+  reviewOpen = !reviewOpen;
+  const panel = document.getElementById('reviewPanel');
+  if (reviewOpen) {
+    renderReview();
+    panel.classList.add('show');
+    document.getElementById('reviewToggleBtn').innerHTML = t('hideReview');
+    // smooth scroll to review
+    setTimeout(() => {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  } else {
+    panel.classList.remove('show');
+    document.getElementById('reviewToggleBtn').innerHTML = t('showReview');
+  }
+}
+
+function renderReview() {
   const area = document.getElementById('reviewArea');
   let html = '';
   let shown = 0;
@@ -1239,7 +1357,6 @@ function renderReview(filterPart = null) {
     const userAns = answers[i];
     const correct = userAns === q.answer;
 
-    if (filterPart !== null && q.part !== filterPart) return;
     if (reviewFilter === 'wrong' && correct) return;
     if (reviewFilter === 'correct' && !correct) return;
 
@@ -1269,17 +1386,7 @@ function renderReview(filterPart = null) {
   if (shown === 0) {
     html = `<div class="empty-review">${t('emptyReview')}</div>`;
   }
-
   area.innerHTML = html;
-}
-
-function filterReview(part) {
-  reviewFilter = 'all';
-  document.querySelectorAll('.filter-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.filter === 'all');
-  });
-  renderReview(part);
-  document.getElementById('reviewArea').scrollIntoView({ behavior: 'smooth' });
 }
 
 function setupFilters() {
@@ -1288,7 +1395,7 @@ function setupFilters() {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       reviewFilter = btn.dataset.filter;
-      renderReview();
+      if (reviewOpen) renderReview();
     };
   });
 }
