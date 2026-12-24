@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>製造技能試験 - 問題バンク</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Myanmar Text', sans-serif;
+    background: #f5f7fa;
+    color: #1a202c;
+    line-height: 1.9;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .topbar h1 { font-size: 20px; color: #2b6cb0; }
+  .timer {
+    background: #2b6cb0;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .card h2 { color: #2b6cb0; margin-bottom: 14px; font-size: 22px; }
+  .card p { margin: 6px 0; }
+  .rule-list { list-style: none; margin: 12px 0; }
+  .rule-list li {
+    padding: 8px 14px;
+    margin: 6px 0;
+    background: #f7fafc;
+    border-left: 4px solid #2b6cb0;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .rule-list li.orange { border-left-color: #dd6b20; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #2b6cb0;
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(43,108,176,0.3);
+  }
+  .btn:hover { background: #2c5282; transform: translateY(-1px); }
+  .btn:disabled { background: #a0aec0; cursor: not-allowed; box-shadow: none; transform: none; }
+  .btn.green { background: #38a169; box-shadow: 0 2px 8px rgba(56,161,105,0.3); }
+  .btn.green:hover { background: #2f855a; }
+  .btn.orange { background: #dd6b20; box-shadow: 0 2px 8px rgba(221,107,32,0.3); }
+  .btn.orange:hover { background: #c05621; }
+  .btn.gray { background: #718096; box-shadow: 0 2px 8px rgba(113,128,150,0.3); }
+  .btn.gray:hover { background: #4a5568; }
+  .btn.small { padding: 10px 20px; font-size: 14px; }
+
+  .progress-wrap {
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #4a5568;
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4299e1, #2b6cb0);
+    border-radius: 6px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+  .progress-fill.part4 { background: linear-gradient(90deg, #f6ad55, #dd6b20); }
+
+  .question-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .part-badge {
+    display: inline-block;
+    background: #ebf8ff;
+    color: #2b6cb0;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .part-badge.part4 { background: #fffaf0; color: #dd6b20; }
+  .q-number {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 20px;
+  }
+  .options { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .option:hover { border-color: #90cdf4; background: #f0f9ff; }
+  .option input { display: none; }
+  .option .marker {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #edf2f7;
+    color: #4a5568;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .option.selected { border-color: #2b6cb0; background: #ebf8ff; }
+  .option.selected .marker { background: #2b6cb0; color: #fff; }
+  .option .label { font-size: 16px; }
+
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .nav-buttons .spacer { flex: 1; }
+
+  .result-wrap { display: none; }
+  .result-wrap.show { display: block; }
+
+  .result-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 26px 22px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+    border: 1px solid #e8edf3;
+  }
+
+  .result-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a202c;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .result-title .ico { color: #2b6cb0; font-size: 22px; }
+
+  .result-desc {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  .part-row { margin-bottom: 22px; }
+  .part-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .part-row-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a202c;
+    line-height: 1.6;
+    flex: 1;
+  }
+  .part-row-score {
+    font-size: 16px;
+    font-weight: 800;
+    color: #e53e3e;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .part-row-score.perfect { color: #38a169; }
+
+  .part-bar {
+    height: 9px;
+    background: #fed7d7;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .part-bar-fill {
+    height: 100%;
+    background: #e53e3e;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+  }
+  .part-bar-fill.perfect { background: #38a169; }
+  .part-bar-fill.partial { background: #e53e3e; }
+
+  .part-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #2b6cb0;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    padding: 0;
+  }
+  .part-link:hover { text-decoration: underline; }
+  .part-link .book { font-size: 15px; }
+
+  .total-box {
+    margin-top: 22px;
+    background: #f7fafc;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .total-box .t-label { font-size: 15px; color: #4a5568; font-weight: 600; }
+  .total-box .t-score { font-size: 26px; font-weight: 800; color: #2b6cb0; }
+  .total-box .t-sub { font-size: 13px; color: #718096; }
+
+  .pass-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .pass-badge.pass { background: #c6f6d5; color: #22543d; }
+  .pass-badge.fail { background: #fed7d7; color: #742a2a; }
+
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .review-header h2 { color: #2b6cb0; font-size: 19px; }
+  .filter-btns { display: flex; gap: 8px; }
+  .filter-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a5568;
+    transition: all 0.15s;
+  }
+  .filter-btn.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+
+  .review-item {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 5px solid #cbd5e0;
+  }
+  .review-item.correct { border-left-color: #38a169; }
+  .review-item.wrong { border-left-color: #e53e3e; }
+
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .review-q { font-weight: 700; font-size: 16px; flex: 1; }
+  .status-icon { font-size: 22px; flex-shrink: 0; }
+  .review-answers { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .ans-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  .ans-line.your-correct { background: #f0fff4; color: #22543d; }
+  .ans-line.your-wrong { background: #fff5f5; color: #742a2a; }
+  .ans-line.correct-line { background: #f0fff4; color: #22543d; }
+  .ans-line .tag { font-weight: 700; font-size: 13px; }
+
+  .empty-review {
+    text-align: center;
+    padding: 30px;
+    color: #a0aec0;
+    font-size: 15px;
+  }
+
+  .hidden { display: none; }
+
+  @media (max-width: 560px) {
+    .q-text { font-size: 18px; }
+    .card, .question-card, .result-card { padding: 20px; }
+    .total-box { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <h1>📝 製造技能試験</h1>
+    <div class="timer hidden" id="timer">⏱ 00:00</div>
+  </div>
+
+  <div id="startScreen">
+    <div class="card">
+      <h2>試験の概要</h2>
+      <ul class="rule-list">
+        <li>📘 第1部 — 13問</li>
+        <li>📗 第2部 — 9問</li>
+        <li>📙 第3部 — 8問</li>
+        <li class="orange">📕 第4部 — 10問（1問5点）</li>
+      </ul>
+      <p style="margin-top:14px; color:#4a5568;">
+        <strong>配点:</strong> 第1〜3部（30問）= 100点 · 第4部（10問）= 50点
+      </p>
+      <p style="color:#4a5568;">合計 = <strong>150点</strong> · 合格ライン = <strong id="passLineText">98点</strong></p>
+      <p style="margin-top:16px; color:#718096; font-size:14px;">
+        問題は <code>questionBank.js</code> からランダムに出題されます。
+      </p>
+      <div style="text-align:center; margin-top:22px;">
+        <button class="btn green" onclick="startExam()">試験を開始する</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-wrap hidden" id="progressWrap">
+    <div class="progress-top">
+      <span id="progressLabel">問題 1 / 40</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div id="questionArea" class="hidden"></div>
+
+  <div class="result-wrap" id="resultArea">
+    <div class="result-card">
+      <div class="result-title">
+        <span class="ico">📈</span> あなたの試験結果
+      </div>
+      <div class="result-desc" id="resultDesc">
+        各分野の理解度を確認しましょう。苦手な分野は復習して、合格を目指してください。
+      </div>
+
+      <div id="partRows"></div>
+
+      <div class="total-box">
+        <div>
+          <div class="t-label">合計得点</div>
+          <div class="t-score" id="totalScore">0 / 150</div>
+          <div class="t-sub" id="totalSub"></div>
+        </div>
+        <div>
+          <span class="pass-badge" id="passBadge"></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin:20px 0;">
+      <button class="btn" onclick="location.reload()">🔄 もう一度挑戦する</button>
+    </div>
+
+    <div class="review-header">
+      <h2>🔍 解答の復習</h2>
+      <div class="filter-btns">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="wrong">間違い</button>
+        <button class="filter-btn" data-filter="correct">正解</button>
+      </div>
+    </div>
+    <div id="reviewArea"></div>
+  </div>
+
+</div>
+
+<script src="questionBank.js"></script>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const PICK = { part1: 13, part2: 9, part3: 8, part4: 10 };
+
+/* ★ 合格ライン（150点満点中）— ここで変更可能 */
+const PASS_SCORE = 98;
+
+/* パート名（日本語）— ここで自由に変更可能 */
+const PART_NAMES = {
+  1: '品質管理（QC）の基礎',
+  2: '安全衛生と作業環境',
+  3: '生産管理と改善活動',
+  4: 'HACCPと食品安全'
+};
+
+let examQuestions = [];
+let currentIndex = 0;
+let answers = [];
+let timerInterval = null;
+let seconds = 0;
+let reviewFilter = 'all';
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(bank, count) {
+  return shuffle(bank).slice(0, Math.min(count, bank.length));
+}
+function letter(i) { return ['A','B','C','D'][i]; }
+
+/* 合格ラインの表示を設定 */
+document.getElementById('passLineText').textContent = PASS_SCORE + '点';
+
+/* ============================================================
+   START
+   ============================================================ */
+function startExam() {
+  examQuestions = [
+    ...pick(questionBank.part1, PICK.part1).map(q => ({ ...q, part: 1 })),
+    ...pick(questionBank.part2, PICK.part2).map(q => ({ ...q, part: 2 })),
+    ...pick(questionBank.part3, PICK.part3).map(q => ({ ...q, part: 3 })),
+    ...pick(questionBank.part4, PICK.part4).map(q => ({ ...q, part: 4 }))
+  ];
+  answers = new Array(examQuestions.length).fill(null);
+  currentIndex = 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('progressWrap').classList.remove('hidden');
+  document.getElementById('questionArea').classList.remove('hidden');
+  document.getElementById('timer').classList.remove('hidden');
+
+  startTimer();
+  renderQuestion();
+}
+
+function startTimer() {
+  seconds = 0;
+  const el = document.getElementById('timer');
+  timerInterval = setInterval(() => {
+    seconds++;
+    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    el.textContent = `⏱ ${m}:${s}`;
+  }, 1000);
+}
+
+/* ============================================================
+   RENDER QUESTION
+   ============================================================ */
+function renderQuestion() {
+  const q = examQuestions[currentIndex];
+  const total = examQuestions.length;
+
+  const pct = Math.round((currentIndex / total) * 100);
+  document.getElementById('progressLabel').textContent =
+    `問題 ${currentIndex + 1} / ${total}`;
+  document.getElementById('progressPercent').textContent = `${pct}%`;
+  const fill = document.getElementById('progressFill');
+  fill.style.width = pct + '%';
+  fill.className = 'progress-fill' + (q.part === 4 ? ' part4' : '');
+
+  let optionsHtml = '';
+  q.options.forEach((opt, oi) => {
+    const selected = answers[currentIndex] === oi ? ' selected' : '';
+    optionsHtml += `
+      <li class="option${selected}" onclick="selectOption(${oi})">
+        <input type="radio" name="opt" ${answers[currentIndex] === oi ? 'checked' : ''}>
+        <span class="marker">${letter(oi)}</span>
+        <span class="label">${opt}</span>
+      </li>`;
+  });
+
+  const isLast = currentIndex === total - 1;
+
+  document.getElementById('questionArea').innerHTML = `
+    <div class="question-card">
+      <span class="part-badge ${q.part === 4 ? 'part4' : ''}">第${q.part}部 · ${PART_NAMES[q.part]}</span>
+      <div class="q-number">問題 ${currentIndex + 1}</div>
+      <div class="q-text">${q.q}</div>
+      <ul class="options">${optionsHtml}</ul>
+      <div class="nav-buttons">
+        <button class="btn gray small" onclick="prevQuestion()" ${currentIndex === 0 ? 'disabled' : ''}>
+          ← 戻る
+        </button>
+        <div class="spacer"></div>
+        ${isLast
+          ? `<button class="btn orange" onclick="submitExam()">✅ 解答を提出する</button>`
+          : `<button class="btn" onclick="nextQuestion()">次へ →</button>`}
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(oi) {
+  answers[currentIndex] = oi;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentIndex < examQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+/* ============================================================
+   SUBMIT
+   ============================================================ */
+function submitExam() {
+  clearInterval(timerInterval);
+  document.getElementById('timer').classList.add('hidden');
+
+  const partStats = {
+    1: { correct: 0, total: 0 },
+    2: { correct: 0, total: 0 },
+    3: { correct: 0, total: 0 },
+    4: { correct: 0, total: 0 }
+  };
+
+  examQuestions.forEach((q, i) => {
+    const correct = answers[i] === q.answer;
+    partStats[q.part].total++;
+    if (correct) partStats[q.part].correct++;
+  });
+
+  const p123Correct = partStats[1].correct + partStats[2].correct + partStats[3].correct;
+  const p123Total   = partStats[1].total + partStats[2].total + partStats[3].total;
+  const p123Score   = p123Total ? (p123Correct / p123Total) * 100 : 0;
+  const p4Score     = partStats[4].total ? (partStats[4].correct / partStats[4].total) * 50 : 0;
+  const totalScore  = p123Score + p4Score;
+
+  // ★ 合格判定 — 150点中 98点以上
+  const passed = totalScore >= PASS_SCORE;
+
+  document.getElementById('resultDesc').textContent = passed
+    ? `おめでとうございます！合格ライン（${PASS_SCORE}点）を超えました。引き続き知識を深めてください。`
+    : `合格ラインは ${PASS_SCORE} 点です。間違えた分野を復習して、再挑戦しましょう。`;
+
+  const partRows = document.getElementById('partRows');
+  let rowsHtml = '';
+  [1, 2, 3, 4].forEach(p => {
+    const st = partStats[p];
+    const pct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+    const perfect = st.correct === st.total && st.total > 0;
+
+    rowsHtml += `
+      <div class="part-row">
+        <div class="part-row-head">
+          <div class="part-row-name">第${p}部 · ${PART_NAMES[p]}</div>
+          <div class="part-row-score ${perfect ? 'perfect' : ''}">
+            ${st.correct}/${st.total} 問
+          </div>
+        </div>
+        <div class="part-bar">
+          <div class="part-bar-fill ${perfect ? 'perfect' : 'partial'}" style="width:${pct}%"></div>
+        </div>
+        <button class="part-link" onclick="filterReview(${p})">
+          <span class="book">📖</span> この分野の解答を見る
+        </button>
+      </div>
+    `;
+  });
+  partRows.innerHTML = rowsHtml;
+
+  document.getElementById('totalScore').textContent =
+    `${totalScore.toFixed(1)} / 150`;
+  document.getElementById('totalSub').textContent =
+    `第1〜3部: ${p123Score.toFixed(1)}/100 · 第4部: ${p4Score.toFixed(1)}/50 · 正解 ${p123Correct + partStats[4].correct}/${examQuestions.length} 問 · 合格ライン ${PASS_SCORE}点`;
+
+  const badge = document.getElementById('passBadge');
+  badge.className = 'pass-badge ' + (passed ? 'pass' : 'fail');
+  badge.textContent = passed ? '🎉 合格' : '❌ 不合格';
+
+  document.getElementById('progressWrap').classList.add('hidden');
+  document.getElementById('questionArea').classList.add('hidden');
+  document.getElementById('resultArea').classList.add('show');
+
+  renderReview();
+  setupFilters();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   REVIEW
+   ============================================================ */
+function renderReview(filterPart = null) {
+  const area = document.getElementById('reviewArea');
+  let html = '';
+  let shown = 0;
+
+  examQuestions.forEach((q, i) => {
+    const userAns = answers[i];
+    const correct = userAns === q.answer;
+
+    if (filterPart !== null && q.part !== filterPart) return;
+    if (reviewFilter === 'wrong' && correct) return;
+    if (reviewFilter === 'correct' && !correct) return;
+
+    shown++;
+    const userAnsText = userAns !== null ? q.options[userAns] : '未解答';
+    const correctAnsText = q.options[q.answer];
+
+    html += `
+      <div class="review-item ${correct ? 'correct' : 'wrong'}">
+        <div class="review-top">
+          <div class="review-q">${i + 1}. ${q.q}</div>
+          <div class="status-icon">${correct ? '✅' : '❌'}</div>
+        </div>
+        <div class="review-answers">
+          <div class="ans-line ${correct ? 'your-correct' : 'your-wrong'}">
+            <span class="tag">あなたの解答:</span> ${userAnsText}
+          </div>
+          ${!correct ? `
+          <div class="ans-line correct-line">
+            <span class="tag">正解:</span> ${correctAnsText}
+          </div>` : ''}
+        </div>
+      </div>
+    `;
+  });
+
+  if (shown === 0) {
+    html = `<div class="empty-review">この条件に該当する問題はありません。</div>`;
+  }
+
+  area.innerHTML = html;
+}
+
+function filterReview(part) {
+  reviewFilter = 'all';
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === 'all');
+  });
+  renderReview(part);
+  document.getElementById('reviewArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+function setupFilters() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      reviewFilter = btn.dataset.filter;
+      renderReview();
+    };
+  });
+}
+</script>
+</body>
+</html>
