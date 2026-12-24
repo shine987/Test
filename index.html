@@ -77,6 +77,22 @@
   }
   .rule-list li.orange { border-left-color: #dd6b20; }
 
+  /* ★ Random notice box */
+  .random-notice {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%);
+    border: 1px solid #b6e3f4;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #2c5282;
+    line-height: 1.7;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .random-notice .ico { font-size: 20px; flex-shrink: 0; }
+
   /* ===== Buttons ===== */
   .btn {
     display: inline-flex;
@@ -170,6 +186,35 @@
     color: #1a202c;
     margin-bottom: 20px;
   }
+
+  /* ★ Question image */
+  .q-image-wrap {
+    margin: 14px 0 20px;
+    text-align: center;
+  }
+  .q-image {
+    max-width: 100%;
+    max-height: 340px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    background: #fff;
+    padding: 6px;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.2s;
+  }
+  .q-image:hover { transform: scale(1.01); }
+  .q-image-fallback {
+    display: inline-block;
+    padding: 18px 24px;
+    background: #fff5f5;
+    border: 1px dashed #feb2b2;
+    border-radius: 12px;
+    color: #c53030;
+    font-size: 14px;
+  }
+
   .options { list-style: none; display: flex; flex-direction: column; gap: 10px; }
   .option {
     display: flex;
@@ -200,6 +245,31 @@
   .option.selected .marker { background: #2b6cb0; color: #fff; }
   .option .label { font-size: 16px; }
 
+  /* ★ Option image */
+  .option .opt-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .option .opt-img-fallback {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    border: 1px dashed #feb2b2;
+    background: #fff5f5;
+    color: #c53030;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
   .nav-buttons {
     display: flex;
     justify-content: space-between;
@@ -209,11 +279,30 @@
   }
   .nav-buttons .spacer { flex: 1; }
 
+  /* ===== Lightbox ===== */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .lightbox.show { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+
   /* ===== Result ===== */
   .result-wrap { display: none; }
   .result-wrap.show { display: block; }
 
-  /* --- Hero (score + pass/fail) --- */
   .hero {
     border-radius: 20px;
     padding: 32px 24px;
@@ -282,7 +371,6 @@
     opacity: 0.95;
   }
 
-  /* --- Part breakdown --- */
   .section-card {
     background: #fff;
     border-radius: 16px;
@@ -349,7 +437,6 @@
   }
   .part-bar-fill.perfect { background: linear-gradient(90deg, #68d391, #38a169); }
 
-  /* --- Action buttons --- */
   .action-row {
     display: flex;
     gap: 12px;
@@ -358,7 +445,6 @@
   }
   .action-row .btn { flex: 1; min-width: 200px; }
 
-  /* --- Review toggle panel --- */
   .review-panel {
     display: none;
     animation: slideIn 0.3s ease;
@@ -473,7 +559,13 @@
       <ul class="rule-list" id="ruleList"></ul>
       <p style="margin-top:14px; color:#4a5568;" id="scoringText"></p>
       <p style="color:#4a5568;" id="totalText"></p>
-      <p style="margin-top:16px; color:#718096; font-size:14px;" id="randomNote"></p>
+
+      <!-- ★ Random notice (replaces old note) -->
+      <div class="random-notice">
+        <span class="ico">🎲</span>
+        <span id="randomNote"></span>
+      </div>
+
       <div style="text-align:center; margin-top:22px;">
         <button class="btn green" id="startBtn" onclick="startExam()"></button>
       </div>
@@ -497,7 +589,6 @@
   <!-- Result Area -->
   <div class="result-wrap" id="resultArea">
 
-    <!-- HERO: Total score + pass/fail (top priority) -->
     <div class="hero" id="hero">
       <div class="hero-badge" id="heroBadge"></div>
       <div class="hero-score">
@@ -507,7 +598,6 @@
       <div class="hero-desc" id="heroDesc"></div>
     </div>
 
-    <!-- Part breakdown -->
     <div class="section-card">
       <div class="section-title">
         <span class="dot"></span>
@@ -516,13 +606,11 @@
       <div id="partRows"></div>
     </div>
 
-    <!-- Action buttons -->
     <div class="action-row">
       <button class="btn orange" id="reviewToggleBtn" onclick="toggleReview()"></button>
       <button class="btn gray" id="retryBtn" onclick="location.reload()"></button>
     </div>
 
-    <!-- Review panel (hidden by default) -->
     <div class="review-panel" id="reviewPanel">
       <div class="review-header">
         <h2 id="reviewTitle"></h2>
@@ -537,6 +625,11 @@
 
   </div>
 
+</div>
+
+<!-- ★ Lightbox for image zoom -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
 </div>
 
 <script src="questionBank.js"></script>
@@ -565,7 +658,7 @@ const I18N = {
     part4Rule: '📕 Part 4 — 10 questions (5 points each)',
     scoringText: 'Scoring: Parts 1–3 (30 questions) = 100 pts · Part 4 (10 questions) = 50 pts',
     totalText: 'Total = 150 pts · Pass mark = 98 pts',
-    randomNote: 'Questions are randomly drawn from questionBank.js.',
+    randomNote: 'This is a randomized exam. Questions are drawn randomly from the question bank each time, so every attempt has a different set of questions. No two exams are the same.',
     startBtn: 'Start Exam',
     progress: 'Question {current} / {total}',
     questionN: 'Question {n}',
@@ -575,12 +668,9 @@ const I18N = {
     resultTitle: 'Your Exam Result',
     resultDescPass: 'Congratulations! You passed the exam. Keep building your knowledge.',
     resultDescFail: 'Review the topics you missed and try again.',
-    totalLabel: 'Total Score',
     pass: '🎉 PASSED',
     fail: '❌ FAILED',
-    partLabel: 'Part {n}',
     questionsCorrect: '{correct}/{total} questions',
-    viewPartReview: 'View answers for this part',
     retryBtn: '🔄 Try Again',
     showReview: '🔍 Show Review Answers',
     hideReview: '🙈 Hide Review Answers',
@@ -595,7 +685,8 @@ const I18N = {
     emptyReview: 'No questions match this filter.',
     timeInfo: '⏱ Time: {m} min {s} sec',
     passLineLabel: 'Pass mark: {pass} / 150',
-    scoreHeroLabel: 'Your total score'
+    scoreHeroLabel: 'Your total score',
+    imageNotFound: 'Image not found'
   },
   ja: {
     appTitle: '📝 製造技能試験',
@@ -610,7 +701,7 @@ const I18N = {
     part4Rule: '📕 第4部 — 10問（1問5点）',
     scoringText: '配点: 第1〜3部（30問）= 100点 · 第4部（10問）= 50点',
     totalText: '合計 = 150点 · 合格ライン = 98点',
-    randomNote: '問題は questionBank.js からランダムに出題されます。',
+    randomNote: 'ランダム試験です。問題は毎回問題バンクから無作為に抽出されるため、受験するたびに異なる問題が出題されます。同じ試験は二つとありません。',
     startBtn: '試験を開始する',
     progress: '問題 {current} / {total}',
     questionN: '問題 {n}',
@@ -620,12 +711,9 @@ const I18N = {
     resultTitle: 'あなたの試験結果',
     resultDescPass: 'おめでとうございます！合格ラインを超えました。引き続き知識を深めてください。',
     resultDescFail: '間違えた分野を復習して、再挑戦しましょう。',
-    totalLabel: '合計得点',
     pass: '🎉 合格',
     fail: '❌ 不合格',
-    partLabel: '第{n}部',
     questionsCorrect: '{correct}/{total} 問',
-    viewPartReview: 'この分野の解答を見る',
     retryBtn: '🔄 もう一度挑戦する',
     showReview: '🔍 解答の復習を表示',
     hideReview: '🙈 解答の復習を隠す',
@@ -640,7 +728,8 @@ const I18N = {
     emptyReview: 'この条件に該当する問題はありません。',
     timeInfo: '⏱ 時間: {m}分 {s}秒',
     passLineLabel: '合格ライン: {pass} / 150',
-    scoreHeroLabel: '合計得点'
+    scoreHeroLabel: '合計得点',
+    imageNotFound: '画像が見つかりません'
   },
   my: {
     appTitle: '📝 ကုန်ထုတ်ကျွမ်းကျင်စာမေးပွဲ',
@@ -655,7 +744,7 @@ const I18N = {
     part4Rule: '📕 အပိုင်း ၄ — ၁၀ ပုဒ် (တစ်ပုဒ် ၅ မှတ်)',
     scoringText: 'အမှတ်တွက်နည်း: အပိုင်း ၁-၃ (၃၀ ပုဒ်) = ၁၀၀ မှတ် · အပိုင်း ၄ (၁၀ ပုဒ်) = ၅၀ မှတ်',
     totalText: 'စုစုပေါင်း = ၁၅၀ မှတ် · အောင်မှတ် = ၉၈ မှတ်',
-    randomNote: 'မေးခွန်းများကို questionBank.js မှ random ဆွဲပေးပါမည်။',
+    randomNote: 'ဤစာမေးပွဲသည် random မေးခွန်းစာမေးပွဲ ဖြစ်ပါသည်။ မေးခွန်းများကို မေးခွန်းဘဏ်မှ စာမေးပွဲတစ်ကြိမ်တိုင်း ကျပန်းဆွဲထုတ်ပေးသဖြင့် တစ်ကြိမ်နှင့်တစ်ကြိမ် မေးခွန်းများ မတူညီကြပါ။ စာမေးပွဲနှစ်ခု ထပ်တူညီမည် မဟုတ်ပါ။',
     startBtn: 'စာမေးပွဲ စတင်မည်',
     progress: 'မေးခွန်း {current} / {total}',
     questionN: 'မေးခွန်း {n}',
@@ -665,12 +754,9 @@ const I18N = {
     resultTitle: 'သင့်စာမေးပွဲရလဒ်',
     resultDescPass: 'ဂုဏ်ယူပါတယ်! သင်အောင်မြင်ခဲ့ပါပြီ။ ဆက်လက်လေ့လာပါ။',
     resultDescFail: 'အမှားများကို ပြန်လည်လေ့လာပြီး ထပ်ကြိုးစားပါ။',
-    totalLabel: 'စုစုပေါင်းရမှတ်',
     pass: '🎉 အောင်မြင်',
     fail: '❌ မအောင်',
-    partLabel: 'အပိုင်း {n}',
     questionsCorrect: '{correct}/{total} ပုဒ်',
-    viewPartReview: 'ဤအပိုင်း၏ အဖြေများကြည့်ရန်',
     retryBtn: '🔄 ပြန်စမည်',
     showReview: '🔍 အဖြေပြန်လည်သုံးသပ်ချက် ကြည့်ရန်',
     hideReview: '🙈 အဖြေပြန်လည်သုံးသပ်ချက် ဖျောက်ရန်',
@@ -685,7 +771,8 @@ const I18N = {
     emptyReview: 'ဤအမျိုးအစားတွင် မေးခွန်းမရှိပါ။',
     timeInfo: '⏱ ကြာချိန်: {m} မိနစ် {s} စက္ကန့်',
     passLineLabel: 'အောင်မှတ်: {pass} / 150',
-    scoreHeroLabel: 'စုစုပေါင်းရမှတ်'
+    scoreHeroLabel: 'စုစုပေါင်းရမှတ်',
+    imageNotFound: 'ပုံကို ရှာမတွေ့ပါ'
   },
   vi: {
     appTitle: '📝 Kỳ thi Kỹ năng Sản xuất',
@@ -700,7 +787,7 @@ const I18N = {
     part4Rule: '📕 Phần 4 — 10 câu (5 điểm mỗi câu)',
     scoringText: 'Điểm: Phần 1–3 (30 câu) = 100 điểm · Phần 4 (10 câu) = 50 điểm',
     totalText: 'Tổng = 150 điểm · Điểm đạt = 98 điểm',
-    randomNote: 'Câu hỏi được chọn ngẫu nhiên từ questionBank.js.',
+    randomNote: 'Đây là kỳ thi ngẫu nhiên. Câu hỏi được rút ngẫu nhiên từ ngân hàng câu hỏi mỗi lần, vì vậy mỗi lần thi có bộ câu hỏi khác nhau. Không có hai kỳ thi nào giống nhau.',
     startBtn: 'Bắt đầu thi',
     progress: 'Câu {current} / {total}',
     questionN: 'Câu {n}',
@@ -710,12 +797,9 @@ const I18N = {
     resultTitle: 'Kết quả thi của bạn',
     resultDescPass: 'Chúc mừng! Bạn đã đạt. Hãy tiếp tục học hỏi.',
     resultDescFail: 'Hãy xem lại các phần sai và thử lại.',
-    totalLabel: 'Tổng điểm',
     pass: '🎉 ĐẠT',
     fail: '❌ KHÔNG ĐẠT',
-    partLabel: 'Phần {n}',
     questionsCorrect: '{correct}/{total} câu',
-    viewPartReview: 'Xem đáp án phần này',
     retryBtn: '🔄 Làm lại',
     showReview: '🔍 Xem lại đáp án',
     hideReview: '🙈 Ẩn đáp án',
@@ -730,7 +814,8 @@ const I18N = {
     emptyReview: 'Không có câu hỏi phù hợp.',
     timeInfo: '⏱ Thời gian: {m} phút {s} giây',
     passLineLabel: 'Điểm đạt: {pass} / 150',
-    scoreHeroLabel: 'Tổng điểm của bạn'
+    scoreHeroLabel: 'Tổng điểm của bạn',
+    imageNotFound: 'Không tìm thấy hình ảnh'
   },
   id: {
     appTitle: '📝 Ujian Keterampilan Manufaktur',
@@ -745,7 +830,7 @@ const I18N = {
     part4Rule: '📕 Bagian 4 — 10 soal (5 poin per soal)',
     scoringText: 'Penilaian: Bagian 1–3 (30 soal) = 100 poin · Bagian 4 (10 soal) = 50 poin',
     totalText: 'Total = 150 poin · Nilai lulus = 98 poin',
-    randomNote: 'Soal dipilih secara acak dari questionBank.js.',
+    randomNote: 'Ini adalah ujian acak. Soal dipilih secara acak dari bank soal setiap kali, sehingga setiap percobaan memiliki set soal yang berbeda. Tidak ada dua ujian yang sama.',
     startBtn: 'Mulai Ujian',
     progress: 'Soal {current} / {total}',
     questionN: 'Soal {n}',
@@ -755,12 +840,9 @@ const I18N = {
     resultTitle: 'Hasil Ujian Anda',
     resultDescPass: 'Selamat! Anda lulus. Terus tingkatkan pengetahuan Anda.',
     resultDescFail: 'Pelajari kembali bagian yang salah dan coba lagi.',
-    totalLabel: 'Total Nilai',
     pass: '🎉 LULUS',
     fail: '❌ TIDAK LULUS',
-    partLabel: 'Bagian {n}',
     questionsCorrect: '{correct}/{total} soal',
-    viewPartReview: 'Lihat jawaban bagian ini',
     retryBtn: '🔄 Coba Lagi',
     showReview: '🔍 Tampilkan Tinjauan Jawaban',
     hideReview: '🙈 Sembunyikan Tinjauan Jawaban',
@@ -775,7 +857,8 @@ const I18N = {
     emptyReview: 'Tidak ada soal yang sesuai filter ini.',
     timeInfo: '⏱ Waktu: {m} menit {s} detik',
     passLineLabel: 'Nilai lulus: {pass} / 150',
-    scoreHeroLabel: 'Total nilai Anda'
+    scoreHeroLabel: 'Total nilai Anda',
+    imageNotFound: 'Gambar tidak ditemukan'
   },
   tl: {
     appTitle: '📝 Pagsusulit sa Kasanayan sa Paggawa',
@@ -790,7 +873,7 @@ const I18N = {
     part4Rule: '📕 Bahagi 4 — 10 tanong (5 puntos bawat isa)',
     scoringText: 'Puntos: Bahagi 1–3 (30 tanong) = 100 puntos · Bahagi 4 (10 tanong) = 50 puntos',
     totalText: 'Kabuuan = 150 puntos · Pass mark = 98 puntos',
-    randomNote: 'Random na kinukuha ang mga tanong mula sa questionBank.js.',
+    randomNote: 'Ito ay randomized na pagsusulit. Ang mga tanong ay random na kinukuha mula sa question bank bawat pagkakataon, kaya bawat pagtatangka ay may ibang set ng tanong. Walang dalawang pagsusulit na pareho.',
     startBtn: 'Simulan ang Pagsusulit',
     progress: 'Tanong {current} / {total}',
     questionN: 'Tanong {n}',
@@ -800,12 +883,9 @@ const I18N = {
     resultTitle: 'Resulta ng Iyong Pagsusulit',
     resultDescPass: 'Binabati kita! Pumasa ka. Patuloy na palawakin ang iyong kaalaman.',
     resultDescFail: 'Balikan ang mga mali at subukan muli.',
-    totalLabel: 'Kabuuang Puntos',
     pass: '🎉 PASADO',
     fail: '❌ BAGSAK',
-    partLabel: 'Bahagi {n}',
     questionsCorrect: '{correct}/{total} tanong',
-    viewPartReview: 'Tingnan ang sagot sa bahaging ito',
     retryBtn: '🔄 Subukan Muli',
     showReview: '🔍 Ipakita ang Review ng Sagot',
     hideReview: '🙈 Itago ang Review ng Sagot',
@@ -820,7 +900,8 @@ const I18N = {
     emptyReview: 'Walang tanong na tumutugma sa filter na ito.',
     timeInfo: '⏱ Oras: {m} min {s} seg',
     passLineLabel: 'Pass mark: {pass} / 150',
-    scoreHeroLabel: 'Iyong kabuuang puntos'
+    scoreHeroLabel: 'Iyong kabuuang puntos',
+    imageNotFound: 'Hindi makita ang larawan'
   },
   th: {
     appTitle: '📝 การสอบทักษะการผลิต',
@@ -835,7 +916,7 @@ const I18N = {
     part4Rule: '📕 ส่วนที่ 4 — 10 ข้อ (ข้อละ 5 คะแนน)',
     scoringText: 'การให้คะแนน: ส่วนที่ 1–3 (30 ข้อ) = 100 คะแนน · ส่วนที่ 4 (10 ข้อ) = 50 คะแนน',
     totalText: 'รวม = 150 คะแนน · เกณฑ์ผ่าน = 98 คะแนน',
-    randomNote: 'คำถามถูกสุ่มจาก questionBank.js',
+    randomNote: 'นี่คือการสอบแบบสุ่ม คำถามจะถูกสุ่มจากคลังข้อสอบในแต่ละครั้ง ดังนั้นการสอบแต่ละครั้งจึงมีชุดคำถามที่แตกต่างกัน ไม่มีการสอบสองครั้งที่เหมือนกัน',
     startBtn: 'เริ่มการสอบ',
     progress: 'ข้อ {current} / {total}',
     questionN: 'ข้อ {n}',
@@ -845,12 +926,9 @@ const I18N = {
     resultTitle: 'ผลการสอบของคุณ',
     resultDescPass: 'ยินดีด้วย! คุณสอบผ่าน โปรดพัฒนาความรู้ต่อไป',
     resultDescFail: 'โปรดทบทวนข้อที่ผิดและลองอีกครั้ง',
-    totalLabel: 'คะแนนรวม',
     pass: '🎉 ผ่าน',
     fail: '❌ ไม่ผ่าน',
-    partLabel: 'ส่วนที่ {n}',
     questionsCorrect: '{correct}/{total} ข้อ',
-    viewPartReview: 'ดูคำตอบในส่วนนี้',
     retryBtn: '🔄 ลองอีกครั้ง',
     showReview: '🔍 แสดงการทบทวนคำตอบ',
     hideReview: '🙈 ซ่อนการทบทวนคำตอบ',
@@ -865,7 +943,8 @@ const I18N = {
     emptyReview: 'ไม่มีคำถามที่ตรงกับตัวกรองนี้',
     timeInfo: '⏱ เวลา: {m} นาที {s} วินาที',
     passLineLabel: 'เกณฑ์ผ่าน: {pass} / 150',
-    scoreHeroLabel: 'คะแนนรวมของคุณ'
+    scoreHeroLabel: 'คะแนนรวมของคุณ',
+    imageNotFound: 'ไม่พบรูปภาพ'
   },
   ne: {
     appTitle: '📝 उत्पादन सीप परीक्षा',
@@ -880,7 +959,7 @@ const I18N = {
     part4Rule: '📕 भाग ४ — १० प्रश्न (प्रति प्रश्न ५ अंक)',
     scoringText: 'अंक: भाग १–३ (३० प्रश्न) = १०० अंक · भाग ४ (१० प्रश्न) = ५० अंक',
     totalText: 'कुल = १५० अंक · उत्तीर्ण अंक = ९८',
-    randomNote: 'प्रश्नहरू questionBank.js बाट अनियमित रूपमा छानिन्छन्।',
+    randomNote: 'यो अनियमित परीक्षा हो। प्रश्नहरू प्रत्येक पटक प्रश्न बैंकबाट अनियमित रूपमा तानिन्छन्, त्यसैले प्रत्येक प्रयासमा फरक प्रश्न सेट हुन्छ। दुई परीक्षा कहिल्यै उस्तै हुँदैनन्।',
     startBtn: 'परीक्षा सुरु गर्नुहोस्',
     progress: 'प्रश्न {current} / {total}',
     questionN: 'प्रश्न {n}',
@@ -890,12 +969,9 @@ const I18N = {
     resultTitle: 'तपाईंको परीक्षा नतिजा',
     resultDescPass: 'बधाई छ! तपाईं उत्तीर्ण हुनुभयो। ज्ञान बढाउँदै जानुहोस्।',
     resultDescFail: 'गलत भागहरू दोहोर्याएर फेरि प्रयास गर्नुहोस्।',
-    totalLabel: 'कुल अंक',
     pass: '🎉 उत्तीर्ण',
     fail: '❌ अनुत्तीर्ण',
-    partLabel: 'भाग {n}',
     questionsCorrect: '{correct}/{total} प्रश्न',
-    viewPartReview: 'यो भागका उत्तर हेर्नुहोस्',
     retryBtn: '🔄 फेरि प्रयास',
     showReview: '🔍 उत्तर समीक्षा देखाउनुहोस्',
     hideReview: '🙈 उत्तर समीक्षा लुकाउनुहोस्',
@@ -910,7 +986,8 @@ const I18N = {
     emptyReview: 'यस फिल्टरसँग मिल्ने प्रश्न छैन।',
     timeInfo: '⏱ समय: {m} मिनेट {s} सेकेन्ड',
     passLineLabel: 'उत्तीर्ण अंक: {pass} / 150',
-    scoreHeroLabel: 'तपाईंको कुल अंक'
+    scoreHeroLabel: 'तपाईंको कुल अंक',
+    imageNotFound: 'तस्बिर भेटिएन'
   },
   bn: {
     appTitle: '📝 উৎপাদন দক্ষতা পরীক্ষা',
@@ -925,7 +1002,7 @@ const I18N = {
     part4Rule: '📕 অংশ ৪ — ১০টি প্রশ্ন (প্রতি প্রশ্নে ৫ নম্বর)',
     scoringText: 'নম্বর: অংশ ১–৩ (৩০টি প্রশ্ন) = ১০০ নম্বর · অংশ ৪ (১০টি প্রশ্ন) = ৫০ নম্বর',
     totalText: 'মোট = ১৫০ নম্বর · পাস মার্ক = ৯৮ নম্বর',
-    randomNote: 'প্রশ্নগুলো questionBank.js থেকে এলোমেলোভাবে নেওয়া হয়।',
+    randomNote: 'এটি একটি র‍্যান্ডম পরীক্ষা। প্রতিবার প্রশ্নব্যাংক থেকে প্রশ্ন এলোমেলোভাবে নেওয়া হয়, তাই প্রতিটি প্রচেষ্টায় আলাদা প্রশ্ন সেট থাকে। দুটি পরীক্ষা কখনো একরকম হয় না।',
     startBtn: 'পরীক্ষা শুরু করুন',
     progress: 'প্রশ্ন {current} / {total}',
     questionN: 'প্রশ্ন {n}',
@@ -935,12 +1012,9 @@ const I18N = {
     resultTitle: 'আপনার পরীক্ষার ফলাফল',
     resultDescPass: 'অভিনন্দন! আপনি পাস করেছেন। জ্ঞান বাড়াতে থাকুন।',
     resultDescFail: 'ভুল অংশগুলো পুনরালোচনা করে আবার চেষ্টা করুন।',
-    totalLabel: 'মোট নম্বর',
     pass: '🎉 পাস',
     fail: '❌ ফেল',
-    partLabel: 'অংশ {n}',
     questionsCorrect: '{correct}/{total} প্রশ্ন',
-    viewPartReview: 'এই অংশের উত্তর দেখুন',
     retryBtn: '🔄 আবার চেষ্টা করুন',
     showReview: '🔍 উত্তর পর্যালোচনা দেখুন',
     hideReview: '🙈 উত্তর পর্যালোচনা লুকান',
@@ -955,7 +1029,8 @@ const I18N = {
     emptyReview: 'এই ফিল্টারে কোনো প্রশ্ন নেই।',
     timeInfo: '⏱ সময়: {m} মিনিট {s} সেকেন্ড',
     passLineLabel: 'পাস মার্ক: {pass} / 150',
-    scoreHeroLabel: 'আপনার মোট নম্বর'
+    scoreHeroLabel: 'আপনার মোট নম্বর',
+    imageNotFound: 'ছবি পাওয়া যায়নি'
   },
   si: {
     appTitle: '📝 නිෂ්පාදන කුසලතා විභාගය',
@@ -970,7 +1045,7 @@ const I18N = {
     part4Rule: '📕 කොටස 4 — ප්‍රශ්න 10 (එකකට ලකුණු 5)',
     scoringText: 'ලකුණු: කොටස් 1–3 (ප්‍රශ්න 30) = ලකුණු 100 · කොටස 4 (ප්‍රශ්න 10) = ලකුණු 50',
     totalText: 'මුළු = ලකුණු 150 · සමත් ලකුණු = 98',
-    randomNote: 'ප්‍රශ්න questionBank.js වෙතින් අහඹු ලෙස තෝරා ගනී.',
+    randomNote: 'මෙය අහඹු විභාගයකි. සෑම විටම ප්‍රශ්න බැංකුවෙන් අහඹු ලෙස තෝරා ගන්නා බැවින් සෑම උත්සාහයකදීම වෙනස් ප්‍රශ්න කට්ටලයක් ලැබේ. විභාග දෙකක් කිසිදා සමාන නොවේ.',
     startBtn: 'විභාගය අරඹන්න',
     progress: 'ප්‍රශ්නය {current} / {total}',
     questionN: 'ප්‍රශ්නය {n}',
@@ -980,12 +1055,9 @@ const I18N = {
     resultTitle: 'ඔබේ විභාග ප්‍රතිඵලය',
     resultDescPass: 'සුබ පැතුම්! ඔබ සමත් විය. දැනුම දිගටම වර්ධනය කරන්න.',
     resultDescFail: 'වැරදුණු කොටස් නැවත අධ්‍යයනය කර නැවත උත්සාහ කරන්න.',
-    totalLabel: 'මුළු ලකුණු',
     pass: '🎉 සමත්',
     fail: '❌ අසමත්',
-    partLabel: 'කොටස {n}',
     questionsCorrect: '{correct}/{total} ප්‍රශ්න',
-    viewPartReview: 'මෙම කොටසේ පිළිතුරු බලන්න',
     retryBtn: '🔄 නැවත උත්සාහ කරන්න',
     showReview: '🔍 පිළිතුරු සමාලෝචනය පෙන්වන්න',
     hideReview: '🙈 පිළිතුරු සමාලෝචනය සඟවන්න',
@@ -1000,7 +1072,8 @@ const I18N = {
     emptyReview: 'මෙම පෙරහනට ගැලපෙන ප්‍රශ්න නැත.',
     timeInfo: '⏱ කාලය: මිනිත්තු {m} තත්පර {s}',
     passLineLabel: 'සමත් ලකුණු: {pass} / 150',
-    scoreHeroLabel: 'ඔබේ මුළු ලකුණු'
+    scoreHeroLabel: 'ඔබේ මුළු ලකුණු',
+    imageNotFound: 'රූපය හමු නොවීය'
   },
   zh: {
     appTitle: '📝 制造技能考试',
@@ -1015,7 +1088,7 @@ const I18N = {
     part4Rule: '📕 第4部分 — 10题（每题5分）',
     scoringText: '计分：第1–3部分（30题）= 100分 · 第4部分（10题）= 50分',
     totalText: '总分 = 150分 · 及格线 = 98分',
-    randomNote: '题目从 questionBank.js 中随机抽取。',
+    randomNote: '这是一场随机考试。每次从题库中随机抽取题目，因此每次考试的题目都不同。没有两次考试是相同的。',
     startBtn: '开始考试',
     progress: '第 {current} / {total} 题',
     questionN: '第 {n} 题',
@@ -1025,12 +1098,9 @@ const I18N = {
     resultTitle: '您的考试成绩',
     resultDescPass: '恭喜！您已通过考试。请继续提升知识。',
     resultDescFail: '请复习错题并再次尝试。',
-    totalLabel: '总分',
     pass: '🎉 通过',
     fail: '❌ 未通过',
-    partLabel: '第 {n} 部分',
     questionsCorrect: '{correct}/{total} 题',
-    viewPartReview: '查看该部分答案',
     retryBtn: '🔄 再试一次',
     showReview: '🔍 显示答案回顾',
     hideReview: '🙈 隐藏答案回顾',
@@ -1045,7 +1115,8 @@ const I18N = {
     emptyReview: '没有符合此筛选条件的题目。',
     timeInfo: '⏱ 用时：{m} 分 {s} 秒',
     passLineLabel: '及格线：{pass} / 150',
-    scoreHeroLabel: '您的总分'
+    scoreHeroLabel: '您的总分',
+    imageNotFound: '找不到图片'
   }
 };
 
@@ -1084,6 +1155,29 @@ function pick(bank, count) {
   return shuffle(bank).slice(0, Math.min(count, bank.length));
 }
 function letter(i) { return ['A','B','C','D'][i]; }
+
+/* ============================================================
+   IMAGE HELPERS
+   ============================================================ */
+function onImageError(el, src) {
+  const wrap = document.createElement('div');
+  wrap.className = 'q-image-fallback';
+  wrap.textContent = '⚠ ' + t('imageNotFound') + ': ' + src;
+  el.replaceWith(wrap);
+}
+function onOptionImageError(el) {
+  const wrap = document.createElement('div');
+  wrap.className = 'opt-img-fallback';
+  wrap.textContent = '⚠';
+  el.replaceWith(wrap);
+}
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
 
 /* ============================================================
    LANGUAGE
@@ -1166,7 +1260,7 @@ function updateTimerDisplay() {
 }
 
 /* ============================================================
-   RENDER QUESTION
+   RENDER QUESTION (with image support)
    ============================================================ */
 function renderQuestion() {
   const q = examQuestions[currentIndex];
@@ -1180,13 +1274,32 @@ function renderQuestion() {
   fill.style.width = pct + '%';
   fill.className = 'progress-fill' + (q.part === 4 ? ' part4' : '');
 
+  // Question image
+  let imageHtml = '';
+  if (q.image) {
+    const w = q.imageWidth ? ` style="max-width:${q.imageWidth}"` : '';
+    imageHtml = `
+      <div class="q-image-wrap">
+        <img class="q-image" src="${q.image}" alt="${q.imageAlt || ''}"${w}
+             onerror="onImageError(this, '${q.image}')"
+             onclick="openLightbox('${q.image}')">
+      </div>`;
+  }
+
+  // Options (with optional images)
   let optionsHtml = '';
   q.options.forEach((opt, oi) => {
     const selected = answers[currentIndex] === oi ? ' selected' : '';
+    let optImgHtml = '';
+    if (q.optionImages && q.optionImages[oi]) {
+      optImgHtml = `<img class="opt-img" src="${q.optionImages[oi]}" alt="option ${letter(oi)}"
+        onerror="onOptionImageError(this)">`;
+    }
     optionsHtml += `
       <li class="option${selected}" onclick="selectOption(${oi})">
         <input type="radio" name="opt" ${answers[currentIndex] === oi ? 'checked' : ''}>
         <span class="marker">${letter(oi)}</span>
+        ${optImgHtml}
         <span class="label">${opt}</span>
       </li>`;
   });
@@ -1198,6 +1311,7 @@ function renderQuestion() {
       <span class="part-badge ${q.part === 4 ? 'part4' : ''}">${partName(q.part)}</span>
       <div class="q-number">${t('questionN', { n: currentIndex + 1 })}</div>
       <div class="q-text">${q.q}</div>
+      ${imageHtml}
       <ul class="options">${optionsHtml}</ul>
       <div class="nav-buttons">
         <button class="btn gray small" onclick="prevQuestion()" ${currentIndex === 0 ? 'disabled' : ''}>
@@ -1270,7 +1384,6 @@ function submitExam() {
   document.getElementById('questionArea').classList.add('hidden');
   document.getElementById('resultArea').classList.add('show');
 
-  // Review panel hidden by default (button to reveal)
   reviewOpen = false;
   document.getElementById('reviewPanel').classList.remove('show');
   document.getElementById('reviewToggleBtn').innerHTML = t('showReview');
@@ -1279,12 +1392,10 @@ function submitExam() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* Render result (hero + breakdown) — does NOT render review */
 function renderResultTextsOnly() {
   if (!lastStats) return;
   const { partStats, p123Correct, p4Score, totalScore, passed } = lastStats;
 
-  // --- Hero (top priority: score + pass/fail) ---
   const hero = document.getElementById('hero');
   hero.classList.toggle('fail', !passed);
 
@@ -1299,7 +1410,6 @@ function renderResultTextsOnly() {
     (passed ? t('resultDescPass') : t('resultDescFail')) +
     ' ' + t('passLineLabel', { pass: PASS_SCORE });
 
-  // --- Part breakdown ---
   const partRows = document.getElementById('partRows');
   let rowsHtml = '';
   [1, 2, 3, 4].forEach(p => {
@@ -1323,7 +1433,6 @@ function renderResultTextsOnly() {
   });
   partRows.innerHTML = rowsHtml;
 
-  // --- Toggle button label ---
   document.getElementById('reviewToggleBtn').innerHTML =
     reviewOpen ? t('hideReview') : t('showReview');
 }
@@ -1338,7 +1447,6 @@ function toggleReview() {
     renderReview();
     panel.classList.add('show');
     document.getElementById('reviewToggleBtn').innerHTML = t('hideReview');
-    // smooth scroll to review
     setTimeout(() => {
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
@@ -1364,12 +1472,19 @@ function renderReview() {
     const userAnsText = userAns !== null ? q.options[userAns] : t('unanswered');
     const correctAnsText = q.options[q.answer];
 
+    // ★ show question image in review too
+    const qImg = q.image
+      ? `<div class="q-image-wrap"><img class="q-image" src="${q.image}" alt="${q.imageAlt || ''}"
+          onerror="onImageError(this, '${q.image}')" onclick="openLightbox('${q.image}')"></div>`
+      : '';
+
     html += `
       <div class="review-item ${correct ? 'correct' : 'wrong'}">
         <div class="review-top">
           <div class="review-q">${i + 1}. ${q.q}</div>
           <div class="status-icon">${correct ? '✅' : '❌'}</div>
         </div>
+        ${qImg}
         <div class="review-answers">
           <div class="ans-line ${correct ? 'your-correct' : 'your-wrong'}">
             <span class="tag">${t('yourAnswer')}</span> ${userAnsText}
