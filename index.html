@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>製造技能試験 - 問題バンク</title>
+<title>Manufacturing Skills Exam</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Myanmar Text', sans-serif;
+    font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Myanmar Text', 'Noto Sans', sans-serif;
     background: #f5f7fa;
     color: #1a202c;
     line-height: 1.9;
@@ -16,6 +16,7 @@
   }
   .container { max-width: 820px; margin: 0 auto; }
 
+  /* ===== Topbar ===== */
   .topbar {
     display: flex;
     justify-content: space-between;
@@ -25,8 +26,27 @@
     padding: 14px 20px;
     margin-bottom: 16px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    flex-wrap: wrap;
+    gap: 10px;
   }
   .topbar h1 { font-size: 20px; color: #2b6cb0; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+  .lang-select {
+    padding: 8px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    background: #fff;
+    color: #2d3748;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .lang-select:hover { border-color: #90cdf4; }
+  .lang-select:focus { outline: none; border-color: #2b6cb0; box-shadow: 0 0 0 3px rgba(43,108,176,0.15); }
+
   .timer {
     background: #2b6cb0;
     color: #fff;
@@ -37,6 +57,7 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* ===== Card ===== */
   .card {
     background: #fff;
     border-radius: 16px;
@@ -56,6 +77,7 @@
   }
   .rule-list li.orange { border-left-color: #dd6b20; }
 
+  /* ===== Buttons ===== */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -83,6 +105,7 @@
   .btn.gray:hover { background: #4a5568; }
   .btn.small { padding: 10px 20px; font-size: 14px; }
 
+  /* ===== Progress ===== */
   .progress-wrap {
     background: #fff;
     border-radius: 14px;
@@ -112,6 +135,7 @@
   }
   .progress-fill.part4 { background: linear-gradient(90deg, #f6ad55, #dd6b20); }
 
+  /* ===== Question ===== */
   .question-card {
     background: #fff;
     border-radius: 16px;
@@ -170,7 +194,6 @@
     justify-content: center;
     font-weight: 700;
     flex-shrink: 0;
-    transition: all 0.15s;
   }
   .option.selected { border-color: #2b6cb0; background: #ebf8ff; }
   .option.selected .marker { background: #2b6cb0; color: #fff; }
@@ -185,6 +208,7 @@
   }
   .nav-buttons .spacer { flex: 1; }
 
+  /* ===== Result ===== */
   .result-wrap { display: none; }
   .result-wrap.show { display: block; }
 
@@ -254,7 +278,6 @@
     transition: width 0.5s ease;
   }
   .part-bar-fill.perfect { background: #38a169; }
-  .part-bar-fill.partial { background: #e53e3e; }
 
   .part-link {
     display: inline-flex;
@@ -298,6 +321,7 @@
   .pass-badge.pass { background: #c6f6d5; color: #22543d; }
   .pass-badge.fail { background: #fed7d7; color: #742a2a; }
 
+  /* ===== Review ===== */
   .review-header {
     display: flex;
     justify-content: space-between;
@@ -374,36 +398,45 @@
 <body>
 <div class="container">
 
+  <!-- Topbar -->
   <div class="topbar">
-    <h1>📝 製造技能試験</h1>
-    <div class="timer hidden" id="timer">⏱ 00:00</div>
+    <h1 id="appTitle">📝 Manufacturing Skills Exam</h1>
+    <div class="topbar-right">
+      <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="en">🇬🇧 English</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="my">🇲🇲 မြန်မာ</option>
+        <option value="vi">🇻🇳 Tiếng Việt</option>
+        <option value="id">🇮🇩 Bahasa Indonesia</option>
+        <option value="tl">🇵🇭 Filipino</option>
+        <option value="th">🇹🇭 ไทย</option>
+        <option value="ne">🇳🇵 नेपाली</option>
+        <option value="bn">🇧🇩 বাংলা</option>
+        <option value="si">🇱🇰 සිංහල</option>
+        <option value="zh">🇨🇳 中文</option>
+      </select>
+      <div class="timer hidden" id="timer">⏱ 00:00</div>
+    </div>
   </div>
 
+  <!-- Start Screen -->
   <div id="startScreen">
     <div class="card">
-      <h2>試験の概要</h2>
-      <ul class="rule-list">
-        <li>📘 第1部 — 13問</li>
-        <li>📗 第2部 — 9問</li>
-        <li>📙 第3部 — 8問</li>
-        <li class="orange">📕 第4部 — 10問（1問5点）</li>
-      </ul>
-      <p style="margin-top:14px; color:#4a5568;">
-        <strong>配点:</strong> 第1〜3部（30問）= 100点 · 第4部（10問）= 50点
-      </p>
-      <p style="color:#4a5568;">合計 = <strong>150点</strong> · 合格ライン = <strong id="passLineText">98点</strong></p>
-      <p style="margin-top:16px; color:#718096; font-size:14px;">
-        問題は <code>questionBank.js</code> からランダムに出題されます。
-      </p>
+      <h2 id="startTitle">Exam Overview</h2>
+      <ul class="rule-list" id="ruleList"></ul>
+      <p style="margin-top:14px; color:#4a5568;" id="scoringText"></p>
+      <p style="color:#4a5568;" id="totalText"></p>
+      <p style="margin-top:16px; color:#718096; font-size:14px;" id="randomNote"></p>
       <div style="text-align:center; margin-top:22px;">
-        <button class="btn green" onclick="startExam()">試験を開始する</button>
+        <button class="btn green" id="startBtn" onclick="startExam()"></button>
       </div>
     </div>
   </div>
 
+  <!-- Progress -->
   <div class="progress-wrap hidden" id="progressWrap">
     <div class="progress-top">
-      <span id="progressLabel">問題 1 / 40</span>
+      <span id="progressLabel"></span>
       <span id="progressPercent">0%</span>
     </div>
     <div class="progress-bar">
@@ -411,22 +444,20 @@
     </div>
   </div>
 
+  <!-- Question Area -->
   <div id="questionArea" class="hidden"></div>
 
+  <!-- Result Area -->
   <div class="result-wrap" id="resultArea">
     <div class="result-card">
       <div class="result-title">
-        <span class="ico">📈</span> あなたの試験結果
+        <span class="ico">📈</span> <span id="resultTitleText"></span>
       </div>
-      <div class="result-desc" id="resultDesc">
-        各分野の理解度を確認しましょう。苦手な分野は復習して、合格を目指してください。
-      </div>
-
+      <div class="result-desc" id="resultDesc"></div>
       <div id="partRows"></div>
-
       <div class="total-box">
         <div>
-          <div class="t-label">合計得点</div>
+          <div class="t-label" id="totalLabel"></div>
           <div class="t-score" id="totalScore">0 / 150</div>
           <div class="t-sub" id="totalSub"></div>
         </div>
@@ -437,15 +468,15 @@
     </div>
 
     <div style="text-align:center; margin:20px 0;">
-      <button class="btn" onclick="location.reload()">🔄 もう一度挑戦する</button>
+      <button class="btn" onclick="location.reload()" id="retryBtn"></button>
     </div>
 
     <div class="review-header">
-      <h2>🔍 解答の復習</h2>
+      <h2 id="reviewTitle"></h2>
       <div class="filter-btns">
-        <button class="filter-btn active" data-filter="all">すべて</button>
-        <button class="filter-btn" data-filter="wrong">間違い</button>
-        <button class="filter-btn" data-filter="correct">正解</button>
+        <button class="filter-btn active" data-filter="all" id="filterAll"></button>
+        <button class="filter-btn" data-filter="wrong" id="filterWrong"></button>
+        <button class="filter-btn" data-filter="correct" id="filterCorrect"></button>
       </div>
     </div>
     <div id="reviewArea"></div>
@@ -460,18 +491,469 @@
    CONFIG
    ============================================================ */
 const PICK = { part1: 13, part2: 9, part3: 8, part4: 10 };
-
-/* ★ 合格ライン（150点満点中）— ここで変更可能 */
 const PASS_SCORE = 98;
 
-/* パート名（日本語）— ここで自由に変更可能 */
-const PART_NAMES = {
-  1: '品質管理（QC）の基礎',
-  2: '安全衛生と作業環境',
-  3: '生産管理と改善活動',
-  4: 'HACCPと食品安全'
+/* ============================================================
+   i18n — Translations
+   ============================================================ */
+const I18N = {
+  en: {
+    appTitle: '📝 Manufacturing Skills Exam',
+    startTitle: 'Exam Overview',
+    part1Name: 'Part 1 — Quality Control (QC) Basics',
+    part2Name: 'Part 2 — Safety & Work Environment',
+    part3Name: 'Part 3 — Production Management & Improvement',
+    part4Name: 'Part 4 — HACCP & Food Safety',
+    part1Rule: '📘 Part 1 — 13 questions',
+    part2Rule: '📗 Part 2 — 9 questions',
+    part3Rule: '📙 Part 3 — 8 questions',
+    part4Rule: '📕 Part 4 — 10 questions (5 points each)',
+    scoringText: 'Scoring: Parts 1–3 (30 questions) = 100 pts · Part 4 (10 questions) = 50 pts',
+    totalText: 'Total = 150 pts · Pass mark = 98 pts',
+    randomNote: 'Questions are randomly drawn from questionBank.js.',
+    startBtn: 'Start Exam',
+    progress: 'Question {current} / {total}',
+    questionN: 'Question {n}',
+    prev: '← Back',
+    next: 'Next →',
+    submit: '✅ Submit Answers',
+    resultTitle: 'Your Exam Result',
+    resultDescPass: 'Congratulations! You passed the exam (pass mark: 98). Keep building your knowledge.',
+    resultDescFail: 'Pass mark is 98. Review the topics you missed and try again.',
+    totalLabel: 'Total Score',
+    scoreLine: 'Part 1–3: {p123}/100 · Part 4: {p4}/50 · Correct: {correct}/{total} · Pass: {pass}',
+    pass: '🎉 PASSED',
+    fail: '❌ FAILED',
+    partLabel: 'Part {n}',
+    questionsCorrect: '{correct}/{total} questions',
+    viewPartReview: 'View answers for this part',
+    retryBtn: '🔄 Try Again',
+    reviewTitle: '🔍 Answer Review',
+    filterAll: 'All',
+    filterWrong: 'Wrong',
+    filterCorrect: 'Correct',
+    yourAnswer: 'Your answer:',
+    correctAnswer: 'Correct answer:',
+    unanswered: 'Not answered',
+    emptyReview: 'No questions match this filter.',
+    timeInfo: '⏱ Time: {m} min {s} sec'
+  },
+  ja: {
+    appTitle: '📝 製造技能試験',
+    startTitle: '試験の概要',
+    part1Name: '第1部 — 品質管理（QC）の基礎',
+    part2Name: '第2部 — 安全衛生と作業環境',
+    part3Name: '第3部 — 生産管理と改善活動',
+    part4Name: '第4部 — HACCPと食品安全',
+    part1Rule: '📘 第1部 — 13問',
+    part2Rule: '📗 第2部 — 9問',
+    part3Rule: '📙 第3部 — 8問',
+    part4Rule: '📕 第4部 — 10問（1問5点）',
+    scoringText: '配点: 第1〜3部（30問）= 100点 · 第4部（10問）= 50点',
+    totalText: '合計 = 150点 · 合格ライン = 98点',
+    randomNote: '問題は questionBank.js からランダムに出題されます。',
+    startBtn: '試験を開始する',
+    progress: '問題 {current} / {total}',
+    questionN: '問題 {n}',
+    prev: '← 戻る',
+    next: '次へ →',
+    submit: '✅ 解答を提出する',
+    resultTitle: 'あなたの試験結果',
+    resultDescPass: 'おめでとうございます！合格ライン（98点）を超えました。引き続き知識を深めてください。',
+    resultDescFail: '合格ラインは 98 点です。間違えた分野を復習して、再挑戦しましょう。',
+    totalLabel: '合計得点',
+    scoreLine: '第1〜3部: {p123}/100 · 第4部: {p4}/50 · 正解: {correct}/{total} · 合格ライン: {pass}',
+    pass: '🎉 合格',
+    fail: '❌ 不合格',
+    partLabel: '第{n}部',
+    questionsCorrect: '{correct}/{total} 問',
+    viewPartReview: 'この分野の解答を見る',
+    retryBtn: '🔄 もう一度挑戦する',
+    reviewTitle: '🔍 解答の復習',
+    filterAll: 'すべて',
+    filterWrong: '間違い',
+    filterCorrect: '正解',
+    yourAnswer: 'あなたの解答:',
+    correctAnswer: '正解:',
+    unanswered: '未解答',
+    emptyReview: 'この条件に該当する問題はありません。',
+    timeInfo: '⏱ 時間: {m}分 {s}秒'
+  },
+  my: {
+    appTitle: '📝 ကုန်ထုတ်ကျွမ်းကျင်စာမေးပွဲ',
+    startTitle: 'စာမေးပွဲ အချက်အလက်',
+    part1Name: 'အပိုင်း ၁ — အရည်အသွေးစီမံခန့်ခွဲမှု (QC) အခြေခံ',
+    part2Name: 'အပိုင်း ၂ — လုံခြုံရေးနှင့် လုပ်ငန်းခွင်ပတ်ဝန်းကျင်',
+    part3Name: 'အပိုင်း ၃ — ထုတ်လုပ်မှုစီမံခန့်ခွဲမှုနှင့် တိုးတက်မှု',
+    part4Name: 'အပိုင်း ၄ — HACCP နှင့် အစားအစာဘေးကင်းလုံခြုံရေး',
+    part1Rule: '📘 အပိုင်း ၁ — ၁၃ ပုဒ်',
+    part2Rule: '📗 အပိုင်း ၂ — ၉ ပုဒ်',
+    part3Rule: '📙 အပိုင်း ၃ — ၈ ပုဒ်',
+    part4Rule: '📕 အပိုင်း ၄ — ၁၀ ပုဒ် (တစ်ပုဒ် ၅ မှတ်)',
+    scoringText: 'အမှတ်တွက်နည်း: အပိုင်း ၁-၃ (၃၀ ပုဒ်) = ၁၀၀ မှတ် · အပိုင်း ၄ (၁၀ ပုဒ်) = ၅၀ မှတ်',
+    totalText: 'စုစုပေါင်း = ၁၅၀ မှတ် · အောင်မှတ် = ၉၈ မှတ်',
+    randomNote: 'မေးခွန်းများကို questionBank.js မှ random ဆွဲပေးပါမည်။',
+    startBtn: 'စာမေးပွဲ စတင်မည်',
+    progress: 'မေးခွန်း {current} / {total}',
+    questionN: 'မေးခွန်း {n}',
+    prev: '← နောက်သို့',
+    next: 'ရှေ့သို့ →',
+    submit: '✅ အဖြေတင်သွင်းမည်',
+    resultTitle: 'သင့်စာမေးပွဲရလဒ်',
+    resultDescPass: 'ဂုဏ်ယူပါတယ်! အောင်မှတ် (၉၈ မှတ်) ကျော်လွန်ပါပြီ။ ဆက်လက်လေ့လာပါ။',
+    resultDescFail: 'အောင်မှတ်မှာ ၉၈ မှတ်ဖြစ်ပါသည်။ အမှားများကို ပြန်လည်လေ့လာပြီး ထပ်ကြိုးစားပါ။',
+    totalLabel: 'စုစုပေါင်းရမှတ်',
+    scoreLine: 'အပိုင်း ၁-၃: {p123}/100 · အပိုင်း ၄: {p4}/50 · မှန်ကန်: {correct}/{total} · အောင်မှတ်: {pass}',
+    pass: '🎉 အောင်မြင်',
+    fail: '❌ မအောင်',
+    partLabel: 'အပိုင်း {n}',
+    questionsCorrect: '{correct}/{total} ပုဒ်',
+    viewPartReview: 'ဤအပိုင်း၏ အဖြေများကြည့်ရန်',
+    retryBtn: '🔄 ပြန်စမည်',
+    reviewTitle: '🔍 အဖြေပြန်လည်သုံးသပ်ချက်',
+    filterAll: 'အားလုံး',
+    filterWrong: 'အမှား',
+    filterCorrect: 'အမှန်',
+    yourAnswer: 'သင့်အဖြေ:',
+    correctAnswer: 'မှန်ကန်အဖြေ:',
+    unanswered: 'မဖြေထားပါ',
+    emptyReview: 'ဤအမျိုးအစားတွင် မေးခွန်းမရှိပါ။',
+    timeInfo: '⏱ ကြာချိန်: {m} မိနစ် {s} စက္ကန့်'
+  },
+  vi: {
+    appTitle: '📝 Kỳ thi Kỹ năng Sản xuất',
+    startTitle: 'Tổng quan kỳ thi',
+    part1Name: 'Phần 1 — Quản lý Chất lượng (QC) Cơ bản',
+    part2Name: 'Phần 2 — An toàn & Môi trường Làm việc',
+    part3Name: 'Phần 3 — Quản lý Sản xuất & Cải tiến',
+    part4Name: 'Phần 4 — HACCP & An toàn Thực phẩm',
+    part1Rule: '📘 Phần 1 — 13 câu',
+    part2Rule: '📗 Phần 2 — 9 câu',
+    part3Rule: '📙 Phần 3 — 8 câu',
+    part4Rule: '📕 Phần 4 — 10 câu (5 điểm mỗi câu)',
+    scoringText: 'Điểm: Phần 1–3 (30 câu) = 100 điểm · Phần 4 (10 câu) = 50 điểm',
+    totalText: 'Tổng = 150 điểm · Điểm đạt = 98 điểm',
+    randomNote: 'Câu hỏi được chọn ngẫu nhiên từ questionBank.js.',
+    startBtn: 'Bắt đầu thi',
+    progress: 'Câu {current} / {total}',
+    questionN: 'Câu {n}',
+    prev: '← Quay lại',
+    next: 'Tiếp →',
+    submit: '✅ Nộp bài',
+    resultTitle: 'Kết quả thi của bạn',
+    resultDescPass: 'Chúc mừng! Bạn đã đạt (điểm đạt: 98). Hãy tiếp tục học hỏi.',
+    resultDescFail: 'Điểm đạt là 98. Hãy xem lại các phần sai và thử lại.',
+    totalLabel: 'Tổng điểm',
+    scoreLine: 'Phần 1–3: {p123}/100 · Phần 4: {p4}/50 · Đúng: {correct}/{total} · Đạt: {pass}',
+    pass: '🎉 ĐẠT',
+    fail: '❌ KHÔNG ĐẠT',
+    partLabel: 'Phần {n}',
+    questionsCorrect: '{correct}/{total} câu',
+    viewPartReview: 'Xem đáp án phần này',
+    retryBtn: '🔄 Làm lại',
+    reviewTitle: '🔍 Xem lại đáp án',
+    filterAll: 'Tất cả',
+    filterWrong: 'Sai',
+    filterCorrect: 'Đúng',
+    yourAnswer: 'Câu trả lời của bạn:',
+    correctAnswer: 'Đáp án đúng:',
+    unanswered: 'Chưa trả lời',
+    emptyReview: 'Không có câu hỏi phù hợp.',
+    timeInfo: '⏱ Thời gian: {m} phút {s} giây'
+  },
+  id: {
+    appTitle: '📝 Ujian Keterampilan Manufaktur',
+    startTitle: 'Ringkasan Ujian',
+    part1Name: 'Bagian 1 — Dasar Pengendalian Mutu (QC)',
+    part2Name: 'Bagian 2 — Keselamatan & Lingkungan Kerja',
+    part3Name: 'Bagian 3 — Manajemen Produksi & Perbaikan',
+    part4Name: 'Bagian 4 — HACCP & Keamanan Pangan',
+    part1Rule: '📘 Bagian 1 — 13 soal',
+    part2Rule: '📗 Bagian 2 — 9 soal',
+    part3Rule: '📙 Bagian 3 — 8 soal',
+    part4Rule: '📕 Bagian 4 — 10 soal (5 poin per soal)',
+    scoringText: 'Penilaian: Bagian 1–3 (30 soal) = 100 poin · Bagian 4 (10 soal) = 50 poin',
+    totalText: 'Total = 150 poin · Nilai lulus = 98 poin',
+    randomNote: 'Soal dipilih secara acak dari questionBank.js.',
+    startBtn: 'Mulai Ujian',
+    progress: 'Soal {current} / {total}',
+    questionN: 'Soal {n}',
+    prev: '← Kembali',
+    next: 'Lanjut →',
+    submit: '✅ Kirim Jawaban',
+    resultTitle: 'Hasil Ujian Anda',
+    resultDescPass: 'Selamat! Anda lulus (nilai lulus: 98). Terus tingkatkan pengetahuan Anda.',
+    resultDescFail: 'Nilai lulus adalah 98. Pelajari kembali bagian yang salah dan coba lagi.',
+    totalLabel: 'Total Nilai',
+    scoreLine: 'Bagian 1–3: {p123}/100 · Bagian 4: {p4}/50 · Benar: {correct}/{total} · Lulus: {pass}',
+    pass: '🎉 LULUS',
+    fail: '❌ TIDAK LULUS',
+    partLabel: 'Bagian {n}',
+    questionsCorrect: '{correct}/{total} soal',
+    viewPartReview: 'Lihat jawaban bagian ini',
+    retryBtn: '🔄 Coba Lagi',
+    reviewTitle: '🔍 Tinjauan Jawaban',
+    filterAll: 'Semua',
+    filterWrong: 'Salah',
+    filterCorrect: 'Benar',
+    yourAnswer: 'Jawaban Anda:',
+    correctAnswer: 'Jawaban benar:',
+    unanswered: 'Tidak dijawab',
+    emptyReview: 'Tidak ada soal yang sesuai filter ini.',
+    timeInfo: '⏱ Waktu: {m} menit {s} detik'
+  },
+  tl: {
+    appTitle: '📝 Pagsusulit sa Kasanayan sa Paggawa',
+    startTitle: 'Pangkalahatang-ideya ng Pagsusulit',
+    part1Name: 'Bahagi 1 — Mga Batayan ng Quality Control (QC)',
+    part2Name: 'Bahagi 2 — Kaligtasan at Kapaligiran sa Trabaho',
+    part3Name: 'Bahagi 3 — Pamamahala ng Produksyon at Pagpapabuti',
+    part4Name: 'Bahagi 4 — HACCP at Kaligtasan ng Pagkain',
+    part1Rule: '📘 Bahagi 1 — 13 tanong',
+    part2Rule: '📗 Bahagi 2 — 9 na tanong',
+    part3Rule: '📙 Bahagi 3 — 8 tanong',
+    part4Rule: '📕 Bahagi 4 — 10 tanong (5 puntos bawat isa)',
+    scoringText: 'Puntos: Bahagi 1–3 (30 tanong) = 100 puntos · Bahagi 4 (10 tanong) = 50 puntos',
+    totalText: 'Kabuuan = 150 puntos · Pass mark = 98 puntos',
+    randomNote: 'Random na kinukuha ang mga tanong mula sa questionBank.js.',
+    startBtn: 'Simulan ang Pagsusulit',
+    progress: 'Tanong {current} / {total}',
+    questionN: 'Tanong {n}',
+    prev: '← Bumalik',
+    next: 'Susunod →',
+    submit: '✅ Isumite ang Sagot',
+    resultTitle: 'Resulta ng Iyong Pagsusulit',
+    resultDescPass: 'Binabati kita! Pumasa ka (pass mark: 98). Patuloy na palawakin ang iyong kaalaman.',
+    resultDescFail: 'Ang pass mark ay 98. Balikan ang mga mali at subukan muli.',
+    totalLabel: 'Kabuuang Puntos',
+    scoreLine: 'Bahagi 1–3: {p123}/100 · Bahagi 4: {p4}/50 · Tama: {correct}/{total} · Pass: {pass}',
+    pass: '🎉 PASADO',
+    fail: '❌ BAGSAK',
+    partLabel: 'Bahagi {n}',
+    questionsCorrect: '{correct}/{total} tanong',
+    viewPartReview: 'Tingnan ang sagot sa bahaging ito',
+    retryBtn: '🔄 Subukan Muli',
+    reviewTitle: '🔍 Review ng Sagot',
+    filterAll: 'Lahat',
+    filterWrong: 'Mali',
+    filterCorrect: 'Tama',
+    yourAnswer: 'Iyong sagot:',
+    correctAnswer: 'Tamang sagot:',
+    unanswered: 'Hindi sinagot',
+    emptyReview: 'Walang tanong na tumutugma sa filter na ito.',
+    timeInfo: '⏱ Oras: {m} min {s} seg'
+  },
+  th: {
+    appTitle: '📝 การสอบทักษะการผลิต',
+    startTitle: 'ภาพรวมการสอบ',
+    part1Name: 'ส่วนที่ 1 — พื้นฐานการควบคุมคุณภาพ (QC)',
+    part2Name: 'ส่วนที่ 2 — ความปลอดภัยและสภาพแวดล้อมการทำงาน',
+    part3Name: 'ส่วนที่ 3 — การจัดการการผลิตและการปรับปรุง',
+    part4Name: 'ส่วนที่ 4 — HACCP และความปลอดภัยอาหาร',
+    part1Rule: '📘 ส่วนที่ 1 — 13 ข้อ',
+    part2Rule: '📗 ส่วนที่ 2 — 9 ข้อ',
+    part3Rule: '📙 ส่วนที่ 3 — 8 ข้อ',
+    part4Rule: '📕 ส่วนที่ 4 — 10 ข้อ (ข้อละ 5 คะแนน)',
+    scoringText: 'การให้คะแนน: ส่วนที่ 1–3 (30 ข้อ) = 100 คะแนน · ส่วนที่ 4 (10 ข้อ) = 50 คะแนน',
+    totalText: 'รวม = 150 คะแนน · เกณฑ์ผ่าน = 98 คะแนน',
+    randomNote: 'คำถามถูกสุ่มจาก questionBank.js',
+    startBtn: 'เริ่มการสอบ',
+    progress: 'ข้อ {current} / {total}',
+    questionN: 'ข้อ {n}',
+    prev: '← ย้อนกลับ',
+    next: 'ถัดไป →',
+    submit: '✅ ส่งคำตอบ',
+    resultTitle: 'ผลการสอบของคุณ',
+    resultDescPass: 'ยินดีด้วย! คุณสอบผ่าน (เกณฑ์ผ่าน: 98) โปรดพัฒนาความรู้ต่อไป',
+    resultDescFail: 'เกณฑ์ผ่านคือ 98 คะแนน โปรดทบทวนข้อที่ผิดและลองอีกครั้ง',
+    totalLabel: 'คะแนนรวม',
+    scoreLine: 'ส่วนที่ 1–3: {p123}/100 · ส่วนที่ 4: {p4}/50 · ถูก: {correct}/{total} · ผ่าน: {pass}',
+    pass: '🎉 ผ่าน',
+    fail: '❌ ไม่ผ่าน',
+    partLabel: 'ส่วนที่ {n}',
+    questionsCorrect: '{correct}/{total} ข้อ',
+    viewPartReview: 'ดูคำตอบในส่วนนี้',
+    retryBtn: '🔄 ลองอีกครั้ง',
+    reviewTitle: '🔍 ทบทวนคำตอบ',
+    filterAll: 'ทั้งหมด',
+    filterWrong: 'ผิด',
+    filterCorrect: 'ถูก',
+    yourAnswer: 'คำตอบของคุณ:',
+    correctAnswer: 'คำตอบที่ถูก:',
+    unanswered: 'ไม่ได้ตอบ',
+    emptyReview: 'ไม่มีคำถามที่ตรงกับตัวกรองนี้',
+    timeInfo: '⏱ เวลา: {m} นาที {s} วินาที'
+  },
+  ne: {
+    appTitle: '📝 उत्पादन सीप परीक्षा',
+    startTitle: 'परीक्षा अवलोकन',
+    part1Name: 'भाग १ — गुणस्तर नियन्त्रण (QC) आधारभूत',
+    part2Name: 'भाग २ — सुरक्षा र कार्य वातावरण',
+    part3Name: 'भाग ३ — उत्पादन व्यवस्थापन र सुधार',
+    part4Name: 'भाग ४ — HACCP र खाद्य सुरक्षा',
+    part1Rule: '📘 भाग १ — १३ प्रश्न',
+    part2Rule: '📗 भाग २ — ९ प्रश्न',
+    part3Rule: '📙 भाग ३ — ८ प्रश्न',
+    part4Rule: '📕 भाग ४ — १० प्रश्न (प्रति प्रश्न ५ अंक)',
+    scoringText: 'अंक: भाग १–३ (३० प्रश्न) = १०० अंक · भाग ४ (१० प्रश्न) = ५० अंक',
+    totalText: 'कुल = १५० अंक · उत्तीर्ण अंक = ९८',
+    randomNote: 'प्रश्नहरू questionBank.js बाट अनियमित रूपमा छानिन्छन्।',
+    startBtn: 'परीक्षा सुरु गर्नुहोस्',
+    progress: 'प्रश्न {current} / {total}',
+    questionN: 'प्रश्न {n}',
+    prev: '← पछाडि',
+    next: 'अगाडि →',
+    submit: '✅ उत्तर पेश गर्नुहोस्',
+    resultTitle: 'तपाईंको परीक्षा नतिजा',
+    resultDescPass: 'बधाई छ! तपाईं उत्तीर्ण हुनुभयो (उत्तीर्ण अंक: ९८)। ज्ञान बढाउँदै जानुहोस्।',
+    resultDescFail: 'उत्तीर्ण अंक ९८ हो। गलत भागहरू दोहोर्याएर फेरि प्रयास गर्नुहोस्।',
+    totalLabel: 'कुल अंक',
+    scoreLine: 'भाग १–३: {p123}/100 · भाग ४: {p4}/50 · सही: {correct}/{total} · उत्तीर्ण: {pass}',
+    pass: '🎉 उत्तीर्ण',
+    fail: '❌ अनुत्तीर्ण',
+    partLabel: 'भाग {n}',
+    questionsCorrect: '{correct}/{total} प्रश्न',
+    viewPartReview: 'यो भागका उत्तर हेर्नुहोस्',
+    retryBtn: '🔄 फेरि प्रयास',
+    reviewTitle: '🔍 उत्तर समीक्षा',
+    filterAll: 'सबै',
+    filterWrong: 'गलत',
+    filterCorrect: 'सही',
+    yourAnswer: 'तपाईंको उत्तर:',
+    correctAnswer: 'सही उत्तर:',
+    unanswered: 'उत्तर दिइएन',
+    emptyReview: 'यस फिल्टरसँग मिल्ने प्रश्न छैन।',
+    timeInfo: '⏱ समय: {m} मिनेट {s} सेकेन्ड'
+  },
+  bn: {
+    appTitle: '📝 উৎপাদন দক্ষতা পরীক্ষা',
+    startTitle: 'পরীক্ষার সারসংক্ষেপ',
+    part1Name: 'অংশ ১ — মান নিয়ন্ত্রণ (QC) বেসিক',
+    part2Name: 'অংশ ২ — নিরাপত্তা ও কাজের পরিবেশ',
+    part3Name: 'অংশ ৩ — উৎপাদন ব্যবস্থাপনা ও উন্নয়ন',
+    part4Name: 'অংশ ৪ — HACCP ও খাদ্য নিরাপত্তা',
+    part1Rule: '📘 অংশ ১ — ১৩টি প্রশ্ন',
+    part2Rule: '📗 অংশ ২ — ৯টি প্রশ্ন',
+    part3Rule: '📙 অংশ ৩ — ৮টি প্রশ্ন',
+    part4Rule: '📕 অংশ ৪ — ১০টি প্রশ্ন (প্রতি প্রশ্নে ৫ নম্বর)',
+    scoringText: 'নম্বর: অংশ ১–৩ (৩০টি প্রশ্ন) = ১০০ নম্বর · অংশ ৪ (১০টি প্রশ্ন) = ৫০ নম্বর',
+    totalText: 'মোট = ১৫০ নম্বর · পাস মার্ক = ৯৮ নম্বর',
+    randomNote: 'প্রশ্নগুলো questionBank.js থেকে এলোমেলোভাবে নেওয়া হয়।',
+    startBtn: 'পরীক্ষা শুরু করুন',
+    progress: 'প্রশ্ন {current} / {total}',
+    questionN: 'প্রশ্ন {n}',
+    prev: '← পিছনে',
+    next: 'পরবর্তী →',
+    submit: '✅ উত্তর জমা দিন',
+    resultTitle: 'আপনার পরীক্ষার ফলাফল',
+    resultDescPass: 'অভিনন্দন! আপনি পাস করেছেন (পাস মার্ক: ৯৮)। জ্ঞান বাড়াতে থাকুন।',
+    resultDescFail: 'পাস মার্ক ৯৮। ভুল অংশগুলো পুনরালোচনা করে আবার চেষ্টা করুন।',
+    totalLabel: 'মোট নম্বর',
+    scoreLine: 'অংশ ১–৩: {p123}/100 · অংশ ৪: {p4}/50 · সঠিক: {correct}/{total} · পাস: {pass}',
+    pass: '🎉 পাস',
+    fail: '❌ ফেল',
+    partLabel: 'অংশ {n}',
+    questionsCorrect: '{correct}/{total} প্রশ্ন',
+    viewPartReview: 'এই অংশের উত্তর দেখুন',
+    retryBtn: '🔄 আবার চেষ্টা করুন',
+    reviewTitle: '🔍 উত্তর পর্যালোচনা',
+    filterAll: 'সব',
+    filterWrong: 'ভুল',
+    filterCorrect: 'সঠিক',
+    yourAnswer: 'আপনার উত্তর:',
+    correctAnswer: 'সঠিক উত্তর:',
+    unanswered: 'উত্তর দেননি',
+    emptyReview: 'এই ফিল্টারে কোনো প্রশ্ন নেই।',
+    timeInfo: '⏱ সময়: {m} মিনিট {s} সেকেন্ড'
+  },
+  si: {
+    appTitle: '📝 නිෂ්පාදන කුසලතා විභාගය',
+    startTitle: 'විභාග සාරාංශය',
+    part1Name: 'කොටස 1 — ගුණාත්මක පාලන (QC) මූලිකාංග',
+    part2Name: 'කොටස 2 — ආරක්ෂාව සහ වැඩ පරිසරය',
+    part3Name: 'කොටස 3 — නිෂ්පාදන කළමනාකරණය සහ වැඩිදියුණු කිරීම',
+    part4Name: 'කොටස 4 — HACCP සහ ආහාර ආරක්ෂාව',
+    part1Rule: '📘 කොටස 1 — ප්‍රශ්න 13',
+    part2Rule: '📗 කොටස 2 — ප්‍රශ්න 9',
+    part3Rule: '📙 කොටස 3 — ප්‍රශ්න 8',
+    part4Rule: '📕 කොටස 4 — ප්‍රශ්න 10 (එකකට ලකුණු 5)',
+    scoringText: 'ලකුණු: කොටස් 1–3 (ප්‍රශ්න 30) = ලකුණු 100 · කොටස 4 (ප්‍රශ්න 10) = ලකුණු 50',
+    totalText: 'මුළු = ලකුණු 150 · සමත් ලකුණු = 98',
+    randomNote: 'ප්‍රශ්න questionBank.js වෙතින් අහඹු ලෙස තෝරා ගනී.',
+    startBtn: 'විභාගය අරඹන්න',
+    progress: 'ප්‍රශ්නය {current} / {total}',
+    questionN: 'ප්‍රශ්නය {n}',
+    prev: '← පසුපසට',
+    next: 'ඊළඟට →',
+    submit: '✅ පිළිතුරු ඉදිරිපත් කරන්න',
+    resultTitle: 'ඔබේ විභාග ප්‍රතිඵලය',
+    resultDescPass: 'සුබ පැතුම්! ඔබ සමත් විය (සමත් ලකුණු: 98). දැනුම දිගටම වර්ධනය කරන්න.',
+    resultDescFail: 'සමත් ලකුණු 98 කි. වැරදුණු කොටස් නැවත අධ්‍යයනය කර නැවත උත්සාහ කරන්න.',
+    totalLabel: 'මුළු ලකුණු',
+    scoreLine: 'කොටස් 1–3: {p123}/100 · කොටස 4: {p4}/50 · නිවැරදි: {correct}/{total} · සමත්: {pass}',
+    pass: '🎉 සමත්',
+    fail: '❌ අසමත්',
+    partLabel: 'කොටස {n}',
+    questionsCorrect: '{correct}/{total} ප්‍රශ්න',
+    viewPartReview: 'මෙම කොටසේ පිළිතුරු බලන්න',
+    retryBtn: '🔄 නැවත උත්සාහ කරන්න',
+    reviewTitle: '🔍 පිළිතුරු සමාලෝචනය',
+    filterAll: 'සියල්ල',
+    filterWrong: 'වැරදි',
+    filterCorrect: 'නිවැරදි',
+    yourAnswer: 'ඔබේ පිළිතුර:',
+    correctAnswer: 'නිවැරදි පිළිතුර:',
+    unanswered: 'පිළිතුරු දී නැත',
+    emptyReview: 'මෙම පෙරහනට ගැලපෙන ප්‍රශ්න නැත.',
+    timeInfo: '⏱ කාලය: මිනිත්තු {m} තත්පර {s}'
+  },
+  zh: {
+    appTitle: '📝 制造技能考试',
+    startTitle: '考试概览',
+    part1Name: '第1部分 — 质量管理（QC）基础',
+    part2Name: '第2部分 — 安全与工作环境',
+    part3Name: '第3部分 — 生产管理与改善',
+    part4Name: '第4部分 — HACCP与食品安全',
+    part1Rule: '📘 第1部分 — 13题',
+    part2Rule: '📗 第2部分 — 9题',
+    part3Rule: '📙 第3部分 — 8题',
+    part4Rule: '📕 第4部分 — 10题（每题5分）',
+    scoringText: '计分：第1–3部分（30题）= 100分 · 第4部分（10题）= 50分',
+    totalText: '总分 = 150分 · 及格线 = 98分',
+    randomNote: '题目从 questionBank.js 中随机抽取。',
+    startBtn: '开始考试',
+    progress: '第 {current} / {total} 题',
+    questionN: '第 {n} 题',
+    prev: '← 返回',
+    next: '下一题 →',
+    submit: '✅ 提交答案',
+    resultTitle: '您的考试成绩',
+    resultDescPass: '恭喜！您已通过考试（及格线：98分）。请继续提升知识。',
+    resultDescFail: '及格线为98分。请复习错题并再次尝试。',
+    totalLabel: '总分',
+    scoreLine: '第1–3部分: {p123}/100 · 第4部分: {p4}/50 · 正确: {correct}/{total} · 及格线: {pass}',
+    pass: '🎉 通过',
+    fail: '❌ 未通过',
+    partLabel: '第 {n} 部分',
+    questionsCorrect: '{correct}/{total} 题',
+    viewPartReview: '查看该部分答案',
+    retryBtn: '🔄 再试一次',
+    reviewTitle: '🔍 答案回顾',
+    filterAll: '全部',
+    filterWrong: '错误',
+    filterCorrect: '正确',
+    yourAnswer: '您的答案：',
+    correctAnswer: '正确答案：',
+    unanswered: '未作答',
+    emptyReview: '没有符合此筛选条件的题目。',
+    timeInfo: '⏱ 用时：{m} 分 {s} 秒'
+  }
 };
 
+/* ============================================================
+   STATE
+   ============================================================ */
+let currentLang = 'en';        // ★ Default = English
 let examQuestions = [];
 let currentIndex = 0;
 let answers = [];
@@ -482,6 +964,16 @@ let reviewFilter = 'all';
 /* ============================================================
    HELPERS
    ============================================================ */
+function t(key, vars = {}) {
+  let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+  Object.keys(vars).forEach(k => {
+    str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+  });
+  return str;
+}
+function partName(p) {
+  return t('part' + p + 'Name');
+}
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -495,11 +987,52 @@ function pick(bank, count) {
 }
 function letter(i) { return ['A','B','C','D'][i]; }
 
-/* 合格ラインの表示を設定 */
-document.getElementById('passLineText').textContent = PASS_SCORE + '点';
+/* ============================================================
+   LANGUAGE
+   ============================================================ */
+function changeLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  applyStaticTranslations();
+  // If exam is in progress, re-render current question
+  if (examQuestions.length && !document.getElementById('questionArea').classList.contains('hidden')) {
+    renderQuestion();
+    if (seconds > 0) updateProgressBar();
+  }
+  // If result is visible, re-render
+  if (document.getElementById('resultArea').classList.contains('show')) {
+    // Re-render result texts (score values stay)
+    renderResultTextsOnly();
+    renderReview();
+  }
+}
+
+function applyStaticTranslations() {
+  document.title = t('appTitle');
+  document.getElementById('appTitle').textContent = t('appTitle');
+  document.getElementById('startTitle').textContent = t('startTitle');
+  document.getElementById('ruleList').innerHTML = `
+    <li>${t('part1Rule')}</li>
+    <li>${t('part2Rule')}</li>
+    <li>${t('part3Rule')}</li>
+    <li class="orange">${t('part4Rule')}</li>
+  `;
+  document.getElementById('scoringText').innerHTML = `<strong>${t('scoringText').split(':')[0]}:</strong>${t('scoringText').split(':').slice(1).join(':')}`;
+  document.getElementById('totalText').textContent = t('totalText');
+  document.getElementById('randomNote').textContent = t('randomNote');
+  document.getElementById('startBtn').textContent = t('startBtn');
+
+  document.getElementById('resultTitleText').textContent = t('resultTitle');
+  document.getElementById('totalLabel').textContent = t('totalLabel');
+  document.getElementById('retryBtn').textContent = t('retryBtn');
+  document.getElementById('reviewTitle').textContent = t('reviewTitle');
+  document.getElementById('filterAll').textContent = t('filterAll');
+  document.getElementById('filterWrong').textContent = t('filterWrong');
+  document.getElementById('filterCorrect').textContent = t('filterCorrect');
+}
 
 /* ============================================================
-   START
+   START EXAM
    ============================================================ */
 function startExam() {
   examQuestions = [
@@ -525,10 +1058,15 @@ function startTimer() {
   const el = document.getElementById('timer');
   timerInterval = setInterval(() => {
     seconds++;
-    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-    const s = String(seconds % 60).padStart(2, '0');
-    el.textContent = `⏱ ${m}:${s}`;
+    updateProgressBar();
   }, 1000);
+  updateProgressBar();
+}
+
+function updateProgressBar() {
+  const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const s = String(seconds % 60).padStart(2, '0');
+  document.getElementById('timer').textContent = `⏱ ${m}:${s}`;
 }
 
 /* ============================================================
@@ -540,7 +1078,7 @@ function renderQuestion() {
 
   const pct = Math.round((currentIndex / total) * 100);
   document.getElementById('progressLabel').textContent =
-    `問題 ${currentIndex + 1} / ${total}`;
+    t('progress', { current: currentIndex + 1, total });
   document.getElementById('progressPercent').textContent = `${pct}%`;
   const fill = document.getElementById('progressFill');
   fill.style.width = pct + '%';
@@ -561,18 +1099,18 @@ function renderQuestion() {
 
   document.getElementById('questionArea').innerHTML = `
     <div class="question-card">
-      <span class="part-badge ${q.part === 4 ? 'part4' : ''}">第${q.part}部 · ${PART_NAMES[q.part]}</span>
-      <div class="q-number">問題 ${currentIndex + 1}</div>
+      <span class="part-badge ${q.part === 4 ? 'part4' : ''}">${partName(q.part)}</span>
+      <div class="q-number">${t('questionN', { n: currentIndex + 1 })}</div>
       <div class="q-text">${q.q}</div>
       <ul class="options">${optionsHtml}</ul>
       <div class="nav-buttons">
         <button class="btn gray small" onclick="prevQuestion()" ${currentIndex === 0 ? 'disabled' : ''}>
-          ← 戻る
+          ${t('prev')}
         </button>
         <div class="spacer"></div>
         ${isLast
-          ? `<button class="btn orange" onclick="submitExam()">✅ 解答を提出する</button>`
-          : `<button class="btn" onclick="nextQuestion()">次へ →</button>`}
+          ? `<button class="btn orange" onclick="submitExam()">${t('submit')}</button>`
+          : `<button class="btn" onclick="nextQuestion()">${t('next')}</button>`}
       </div>
     </div>
   `;
@@ -602,6 +1140,8 @@ function prevQuestion() {
 /* ============================================================
    SUBMIT
    ============================================================ */
+let lastStats = null;
+
 function submitExam() {
   clearInterval(timerInterval);
   document.getElementById('timer').classList.add('hidden');
@@ -624,13 +1164,28 @@ function submitExam() {
   const p123Score   = p123Total ? (p123Correct / p123Total) * 100 : 0;
   const p4Score     = partStats[4].total ? (partStats[4].correct / partStats[4].total) * 50 : 0;
   const totalScore  = p123Score + p4Score;
+  const passed      = totalScore >= PASS_SCORE;
 
-  // ★ 合格判定 — 150点中 98点以上
-  const passed = totalScore >= PASS_SCORE;
+  lastStats = { partStats, p123Correct, p123Total, p123Score, p4Score, totalScore, passed };
 
-  document.getElementById('resultDesc').textContent = passed
-    ? `おめでとうございます！合格ライン（${PASS_SCORE}点）を超えました。引き続き知識を深めてください。`
-    : `合格ラインは ${PASS_SCORE} 点です。間違えた分野を復習して、再挑戦しましょう。`;
+  renderResultTextsOnly();
+
+  document.getElementById('progressWrap').classList.add('hidden');
+  document.getElementById('questionArea').classList.add('hidden');
+  document.getElementById('resultArea').classList.add('show');
+
+  renderReview();
+  setupFilters();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Render result texts only (used for language switch after submit) */
+function renderResultTextsOnly() {
+  if (!lastStats) return;
+  const { partStats, p123Correct, p123Total, p123Score, p4Score, totalScore, passed } = lastStats;
+
+  document.getElementById('resultDesc').textContent =
+    passed ? t('resultDescPass') : t('resultDescFail');
 
   const partRows = document.getElementById('partRows');
   let rowsHtml = '';
@@ -642,38 +1197,34 @@ function submitExam() {
     rowsHtml += `
       <div class="part-row">
         <div class="part-row-head">
-          <div class="part-row-name">第${p}部 · ${PART_NAMES[p]}</div>
+          <div class="part-row-name">${partName(p)}</div>
           <div class="part-row-score ${perfect ? 'perfect' : ''}">
-            ${st.correct}/${st.total} 問
+            ${t('questionsCorrect', { correct: st.correct, total: st.total })}
           </div>
         </div>
         <div class="part-bar">
           <div class="part-bar-fill ${perfect ? 'perfect' : 'partial'}" style="width:${pct}%"></div>
         </div>
         <button class="part-link" onclick="filterReview(${p})">
-          <span class="book">📖</span> この分野の解答を見る
+          <span class="book">📖</span> ${t('viewPartReview')}
         </button>
       </div>
     `;
   });
   partRows.innerHTML = rowsHtml;
 
-  document.getElementById('totalScore').textContent =
-    `${totalScore.toFixed(1)} / 150`;
-  document.getElementById('totalSub').textContent =
-    `第1〜3部: ${p123Score.toFixed(1)}/100 · 第4部: ${p4Score.toFixed(1)}/50 · 正解 ${p123Correct + partStats[4].correct}/${examQuestions.length} 問 · 合格ライン ${PASS_SCORE}点`;
+  document.getElementById('totalScore').textContent = `${totalScore.toFixed(1)} / 150`;
+  document.getElementById('totalSub').textContent = t('scoreLine', {
+    p123: p123Score.toFixed(1),
+    p4: p4Score.toFixed(1),
+    correct: p123Correct + partStats[4].correct,
+    total: examQuestions.length,
+    pass: PASS_SCORE
+  });
 
   const badge = document.getElementById('passBadge');
   badge.className = 'pass-badge ' + (passed ? 'pass' : 'fail');
-  badge.textContent = passed ? '🎉 合格' : '❌ 不合格';
-
-  document.getElementById('progressWrap').classList.add('hidden');
-  document.getElementById('questionArea').classList.add('hidden');
-  document.getElementById('resultArea').classList.add('show');
-
-  renderReview();
-  setupFilters();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  badge.textContent = passed ? t('pass') : t('fail');
 }
 
 /* ============================================================
@@ -693,7 +1244,7 @@ function renderReview(filterPart = null) {
     if (reviewFilter === 'correct' && !correct) return;
 
     shown++;
-    const userAnsText = userAns !== null ? q.options[userAns] : '未解答';
+    const userAnsText = userAns !== null ? q.options[userAns] : t('unanswered');
     const correctAnsText = q.options[q.answer];
 
     html += `
@@ -704,11 +1255,11 @@ function renderReview(filterPart = null) {
         </div>
         <div class="review-answers">
           <div class="ans-line ${correct ? 'your-correct' : 'your-wrong'}">
-            <span class="tag">あなたの解答:</span> ${userAnsText}
+            <span class="tag">${t('yourAnswer')}</span> ${userAnsText}
           </div>
           ${!correct ? `
           <div class="ans-line correct-line">
-            <span class="tag">正解:</span> ${correctAnsText}
+            <span class="tag">${t('correctAnswer')}</span> ${correctAnsText}
           </div>` : ''}
         </div>
       </div>
@@ -716,7 +1267,7 @@ function renderReview(filterPart = null) {
   });
 
   if (shown === 0) {
-    html = `<div class="empty-review">この条件に該当する問題はありません。</div>`;
+    html = `<div class="empty-review">${t('emptyReview')}</div>`;
   }
 
   area.innerHTML = html;
@@ -741,6 +1292,11 @@ function setupFilters() {
     };
   });
 }
+
+/* ============================================================
+   INIT
+   ============================================================ */
+applyStaticTranslations();
 </script>
 </body>
 </html>
