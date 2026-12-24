@@ -31,7 +31,7 @@ const questionBank = {
     // ★ 画像付き問題の例 — パレート図
     {
       q: "この図はどのQC手法を示していますか？",
-      image: "manuimages/part1_pareto.png",
+      image: "manuimages/part1_pareto.jpg",
       imageAlt: "Pareto chart",
       options: ["パレート図", "散布図", "管理図", "ヒストグラム"],
       answer: 0
