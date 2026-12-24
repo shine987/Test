@@ -7,13 +7,13 @@
      q: "問題文",
      options: ["A","B","C","D"],
      answer: 0,                      // 正解 index
-     image: "images/xxx.jpg",        // ★ 任意: 問題文の下に画像
-     imageAlt: "説明",               // ★ 任意: 画像の代替テキスト
-     imageWidth: "70%",              // ★ 任意: 画像の最大幅
-     optionImages: ["images/a.jpg", ...] // ★ 任意: 各選択肢に画像
+     image: "manuimages/xxx.jpg",        // ★ 任意: 問題文の下に画像
+     imageAlt: "説明",                   // ★ 任意: 画像の代替テキスト
+     imageWidth: "70%",                  // ★ 任意: 画像の最大幅
+     optionImages: ["manuimages/a.jpg", ...] // ★ 任意: 各選択肢に画像
    }
 
-   ※ 画像はすべて images/ フォルダ内の .jpg ファイル
+   ※ 画像はすべて manuimages/ フォルダ内の .jpg ファイル
    ※ 画像パスは exam.html からの相対パス
    ============================================================ */
 
@@ -31,7 +31,7 @@ const questionBank = {
     // ★ 画像付き — パレート図
     {
       q: "この図はどのQC手法を示していますか？",
-      image: "images/part1_pareto.jpg",
+      image: "manuimages/part1_pareto.jpg",
       imageAlt: "Pareto chart",
       options: ["パレート図", "散布図", "管理図", "ヒストグラム"],
       answer: 0
@@ -44,7 +44,7 @@ const questionBank = {
     // ★ 画像付き — 特性要因図
     {
       q: "この図の名称は何ですか？",
-      image: "images/part1_fishbone.jpg",
+      image: "manuimages/part1_fishbone.jpg",
       imageAlt: "Fishbone diagram",
       options: ["特性要因図", "散布図", "管理図", "チェックシート"],
       answer: 0
@@ -72,7 +72,7 @@ const questionBank = {
     // ★ 画像付き — 管理図
     {
       q: "この図の主な目的は何ですか？",
-      image: "images/part1_controlchart.jpg",
+      image: "manuimages/part1_controlchart.jpg",
       imageAlt: "Control chart",
       options: ["工程の異常を早期に発見すること", "製品の価格を決めること", "作業員を評価すること", "在庫を数えること"],
       answer: 0
@@ -123,10 +123,10 @@ const questionBank = {
       q: "正しい保護具（PPE）の組み合わせはどれですか？",
       options: ["A", "B", "C", "D"],
       optionImages: [
-        "images/part2_ppe_a.jpg",
-        "images/part2_ppe_b.jpg",
-        "images/part2_ppe_c.jpg",
-        "images/part2_ppe_d.jpg"
+        "manuimages/part2_ppe_a.jpg",
+        "manuimages/part2_ppe_b.jpg",
+        "manuimages/part2_ppe_c.jpg",
+        "manuimages/part2_ppe_d.jpg"
       ],
       answer: 1
     },
@@ -163,7 +163,7 @@ const questionBank = {
     // ★ 画像付き — 安全標識
     {
       q: "この安全標識の意味は何ですか？",
-      image: "images/part2_sign_stop.jpg",
+      image: "manuimages/part2_sign_stop.jpg",
       imageAlt: "Safety sign",
       imageWidth: "60%",
       options: ["電源を入れる", "機械を止める", "作業を続ける", "異常なし"],
@@ -218,7 +218,7 @@ const questionBank = {
     // ★ 画像付き — かんばん
     {
       q: "この道具の役割は何ですか？",
-      image: "images/part3_kanban.jpg",
+      image: "manuimages/part3_kanban.jpg",
       imageAlt: "Kanban",
       options: ["作業員の名札", "生産の指示と情報伝達の道具", "製品の保証書", "機械の説明書"],
       answer: 1
@@ -297,7 +297,7 @@ const questionBank = {
     // ★ 画像付き — HACCPフロー図
     {
       q: "この図の工程で最初に行うべき管理は？",
-      image: "images/part4_haccp_flow.jpg",
+      image: "manuimages/part4_haccp_flow.jpg",
       imageAlt: "HACCP flow",
       options: ["温度管理", "異物検査", "包装", "出荷"],
       answer: 0
@@ -337,10 +337,10 @@ const questionBank = {
       q: "食品の中心温度を測るのに適した器具はどれですか？",
       options: ["A", "B", "C", "D"],
       optionImages: [
-        "images/part4_tool_a.jpg",
-        "images/part4_tool_b.jpg",
-        "images/part4_tool_c.jpg",
-        "images/part4_tool_d.jpg"
+        "manuimages/part4_tool_a.jpg",
+        "manuimages/part4_tool_b.jpg",
+        "manuimages/part4_tool_c.jpg",
+        "manuimages/part4_tool_d.jpg"
       ],
       answer: 2
     },
